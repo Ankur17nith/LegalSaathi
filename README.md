@@ -12,7 +12,7 @@
 
 ## 📽️ Demo Video & Presentation
 
-> 🎥 **Demo Video Link**: `[Insert YouTube / Loom / Drive Link Here]`  
+> 🎥 **Demo Video Link**: `https://lnkd.in/p/giMa2YkM`  
 
 ---
 
