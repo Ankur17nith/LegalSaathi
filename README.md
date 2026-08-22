@@ -13,16 +13,6 @@
 ## 📽️ Demo Video & Presentation
 
 > 🎥 **Demo Video Link**: `[Insert YouTube / Loom / Drive Link Here]`  
-> *(Judges can watch the end-to-end walkthrough demonstrating citizen natural language precedent search, corporate lawsuit radar, live WebCmd portal scraping with CAPTCHA relay, and in-app certified PDF viewing).*
-
-### ⏱️ Video Walkthrough Highlights
-| Timestamp | Feature / Flow | WebCmd & Technical Highlight |
-| :--- | :--- | :--- |
-| **0:00 - 0:45** | **Problem & Overview** | Why LLMs hallucinate citations and how Legal Saathi provides deterministic judicial verification. |
-| **0:45 - 2:00** | **Citizen Fact-Pattern Search** | Natural language query retrieval, landmark alias resolution (*"Nirbhaya"*, *"Bhopal Gas"*), match tier scoring. |
-| **2:00 - 3:15** | **Business Lawsuit Radar** | Entity normalization (`Pvt Ltd`, `LLC`, `M/s`), strict anti-cross-contamination, Plaintiff vs. Defendant segmentation. |
-| **3:15 - 4:30** | **Live WebCmd Portal Automation** | Real-time eCourts / e-SCR scraping, **Human-in-the-Loop CAPTCHA relay via WebSockets**, dynamic docket extraction. |
-| **4:30 - 5:00** | **Statutory Calculators & In-App PDF** | Limitation period engine & certified in-app judgment PDF viewer. |
 
 ---
 
