@@ -1,0 +1,34 @@
+{
+  "name": "legalsaathi",
+  "version": "1.0.0",
+  "description": "Legal Saathi — Public Indian court data made useful. Hackathon project using webcmd browser automation.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node tests/test_harness.js",
+    "test:unified": "node tests/test_unified_20.js",
+    "test:company": "node tests/test_company_15.js",
+    "test:cross": "node tests/test_cross_contamination.js",
+    "test:recommendations": "node tests/test_recommendations.js",
+    "test:ui": "node tests/test_ui_button_interactions.js",
+    "audit:deploy": "node tests/test_fresh_deployment_bootstrap.js",
+    "postinstall": "npx playwright install chromium"
+  },
+  "keywords": [
+    "legal",
+    "ecourts",
+    "indian-kanoon",
+    "webcmd",
+    "hackathon"
+  ],
+  "type": "commonjs",
+  "dependencies": {
+    "@google/genai": "^2.18.0",
+    "better-sqlite3": "^13.0.3",
+    "express": "^5.2.1",
+    "playwright": "^1.62.1",
+    "uuid": "^14.0.2",
+    "ws": "^8.21.3"
+  }
+}

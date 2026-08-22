@@ -1,0 +1,48 @@
+# =================================================================
+# LegalSaathi .gitignore
+# =================================================================
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment Variables & Local Secrets
+.env
+.env.*
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# SQLite Database & Write-Ahead Logs
+data/
+*.db
+*.db-shm
+*.db-wal
+litigation_radar.db*
+
+# Runtime CAPTCHAs & Generated Artifacts
+captchas/
+runtime/
+*.log
+logs/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# IDE & Editor Configurations
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+
+/stitch_litigation_radar_legal_platform

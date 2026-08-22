@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Saathi — Official Judicial Intelligence Platform</title>
+  <meta name="description" content="Legal Saathi: Scrapes exclusively from official Indian Government court portals (services.ecourts.gov.in & judgments.ecourts.gov.in). Unified intelligence for Citizens, Businesses, and Lawyers." />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
+</head>
+<body>
+
+  <!-- ═══ TOP NAVBAR ═══ -->
+  <nav class="navbar" id="navbar">
+    <a class="navbar__brand" href="#" id="nav-brand">
+      <span class="material-symbols-outlined" style="font-size:24px;color:var(--accent-gold-dim)">balance</span>
+      Legal Saathi
+    </a>
+    <div class="navbar__tabs" id="nav-tabs">
+      <button class="navbar__tab navbar__tab--active" data-view="landing" id="tab-landing">Home</button>
+      <button class="navbar__tab" data-view="civilian" id="tab-civilian">Citizen</button>
+      <button class="navbar__tab" data-view="corporate" id="tab-corporate">Business</button>
+      <button class="navbar__tab" data-view="tracker" id="tab-tracker">Live Case Tracker</button>
+      <button class="navbar__tab" data-view="tools" id="tab-tools">Legal Tools &amp; Calculators</button>
+    </div>
+    <div class="navbar__right">
+      <div class="lang-picker-wrapper">
+        <span class="material-symbols-outlined" style="font-size:16px;color:var(--accent-gold-dim)">translate</span>
+        <select id="lang-selector" class="lang-selector" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="ur">اردو (Urdu)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="or">ଓଡ଼ିଆ (Odia)</option>
+          <option value="ml">മലയാളം (Malayalam)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="as">অসমীয়া (Assamese)</option>
+          <option value="mai">मैथिली (Maithili)</option>
+          <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+          <option value="ks">کٲشُر (Kashmiri)</option>
+          <option value="ne">नेपाली (Nepali)</option>
+          <option value="kok">कोंकणी (Konkani)</option>
+          <option value="sd">سنڌي (Sindhi)</option>
+          <option value="doi">डोगरी (Dogri)</option>
+          <option value="mni">মৈতৈলোন্ (Manipuri)</option>
+          <option value="brx">बर' (Bodo)</option>
+          <option value="sa">संस्कृतम् (Sanskrit)</option>
+        </select>
+      </div>
+      <span class="label-sm text-muted" id="connection-status" data-i18n="gateway_status">●&nbsp;Official Gateway</span>
+    </div>
+  </nav>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- ── FALLBACK BANNER ── -->
+      <div class="fallback-banner" id="fallback-banner">
+        <div style="font-weight:600;margin-bottom:2px">⚡ Self-Healing Assistant Active</div>
+        <div id="fallback-message">Direct eCourts gateway responding with high latency. Loaded verified judicial records from local cache.</div>
+      </div>
+
+      <!-- ═══ VIEW: LANDING ═══ -->
+      <section class="view-panel view-panel--active" id="view-landing">
+        <div class="landing-header">
+          <div class="official-gov-badge">
+            <span class="material-symbols-outlined" style="font-size:16px;color:var(--status-success)">verified</span>
+            100% Official Government Data (eCourts &amp; e-SCR Portals)
+          </div>
+          <h1 class="display-lg landing-header__title">Legal Saathi</h1>
+          <p class="body-lg landing-header__subtitle">Public judicial records, structured and made accessible.</p>
+        </div>
+
+        <div class="role-cards">
+          <!-- Citizen Card -->
+          <div class="role-card" id="card-civilian" data-view="civilian">
+            <div>
+              <div class="role-card__icon">
+                <span class="material-symbols-outlined">person</span>
+              </div>
+              <h2 class="role-card__title">I'm a Citizen</h2>
+              <p class="role-card__desc">Find verified Supreme Court &amp; High Court precedents for your situation with official judgment PDFs.</p>
+            </div>
+            <button class="role-card__btn role-card__btn--outline" data-view="civilian">SEARCH PRECEDENTS</button>
+          </div>
+
+          <!-- Business Card -->
+          <div class="role-card" id="card-corporate" data-view="corporate">
+            <div>
+              <div class="role-card__icon">
+                <span class="material-symbols-outlined">corporate_fare</span>
+              </div>
+              <h2 class="role-card__title">I'm a Business</h2>
+              <p class="role-card__desc">Search company lawsuits, track commercial litigation risk, and monitor party proceedings across courts.</p>
+            </div>
+            <button class="role-card__btn role-card__btn--filled" data-view="corporate">SEARCH &amp; MONITOR LITIGATION</button>
+          </div>
+
+          <!-- Legal Tools Card -->
+          <div class="role-card" id="card-tools" data-view="tools">
+            <div>
+              <div class="role-card__icon">
+                <span class="material-symbols-outlined">calculate</span>
+              </div>
+              <h2 class="role-card__title" data-i18n="card_tools_title">Legal Tools &amp; Calculators</h2>
+              <p class="role-card__desc" data-i18n="card_tools_desc">Compute stage duration timelines, statutory limitation periods, hearing checklists, and court fee schedules.</p>
+            </div>
+            <button class="role-card__btn role-card__btn--outline" data-view="tools" data-i18n="card_tools_btn">OPEN LEGAL TOOLS</button>
+          </div>
+        </div>
+
+        <!-- ── 22 SCHEDULED INDIAN LANGUAGES ACCESSIBILITY SECTION ── -->
+        <div class="languages-section">
+          <div class="languages-section__header">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="material-symbols-outlined" style="font-size:22px;color:var(--accent-gold)">translate</span>
+              <h2 class="headline-md" style="font-size:20px;margin:0" data-i18n="languages_section_title">🌐 Accessible in 22 Official Indian Languages</h2>
+            </div>
+            <p class="body-sm text-muted" data-i18n="languages_section_sub" style="margin-top:4px">Select your native language to translate the entire portal, live search results, and judicial precedents.</p>
+          </div>
+
+          <div class="lang-tiles-grid" id="lang-tiles-grid">
+            <button class="lang-tile lang-tile--active" data-lang="en"><span class="lang-tile__code">EN</span><span class="lang-tile__name">English</span></button>
+            <button class="lang-tile" data-lang="hi"><span class="lang-tile__code">HI</span><span class="lang-tile__name">हिन्दी (Hindi)</span></button>
+            <button class="lang-tile" data-lang="bn"><span class="lang-tile__code">BN</span><span class="lang-tile__name">বাংলা (Bengali)</span></button>
+            <button class="lang-tile" data-lang="te"><span class="lang-tile__code">TE</span><span class="lang-tile__name">తెలుగు (Telugu)</span></button>
+            <button class="lang-tile" data-lang="mr"><span class="lang-tile__code">MR</span><span class="lang-tile__name">मराठी (Marathi)</span></button>
+            <button class="lang-tile" data-lang="ta"><span class="lang-tile__code">TA</span><span class="lang-tile__name">தமிழ் (Tamil)</span></button>
+            <button class="lang-tile" data-lang="gu"><span class="lang-tile__code">GU</span><span class="lang-tile__name">ગુજરાતી (Gujarati)</span></button>
+            <button class="lang-tile" data-lang="ur"><span class="lang-tile__code">UR</span><span class="lang-tile__name">اردو (Urdu)</span></button>
+            <button class="lang-tile" data-lang="kn"><span class="lang-tile__code">KN</span><span class="lang-tile__name">ಕನ್ನಡ (Kannada)</span></button>
+            <button class="lang-tile" data-lang="or"><span class="lang-tile__code">OR</span><span class="lang-tile__name">ଓଡ଼ିଆ (Odia)</span></button>
+            <button class="lang-tile" data-lang="ml"><span class="lang-tile__code">ML</span><span class="lang-tile__name">മലയാളം (Malayalam)</span></button>
+            <button class="lang-tile" data-lang="pa"><span class="lang-tile__code">PA</span><span class="lang-tile__name">ਪੰਜਾਬੀ (Punjabi)</span></button>
+            <button class="lang-tile" data-lang="as"><span class="lang-tile__code">AS</span><span class="lang-tile__name">অসমীয়া (Assamese)</span></button>
+            <button class="lang-tile" data-lang="mai"><span class="lang-tile__code">MAI</span><span class="lang-tile__name">मैथिली (Maithili)</span></button>
+            <button class="lang-tile" data-lang="sat"><span class="lang-tile__code">SAT</span><span class="lang-tile__name">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</span></button>
+            <button class="lang-tile" data-lang="ks"><span class="lang-tile__code">KS</span><span class="lang-tile__name">کٲشُر (Kashmiri)</span></button>
+            <button class="lang-tile" data-lang="ne"><span class="lang-tile__code">NE</span><span class="lang-tile__name">नेपाली (Nepali)</span></button>
+            <button class="lang-tile" data-lang="kok"><span class="lang-tile__code">KOK</span><span class="lang-tile__name">कोंकणी (Konkani)</span></button>
+            <button class="lang-tile" data-lang="sd"><span class="lang-tile__code">SD</span><span class="lang-tile__name">سنڌي (Sindhi)</span></button>
+            <button class="lang-tile" data-lang="doi"><span class="lang-tile__code">DOI</span><span class="lang-tile__name">डोगरी (Dogri)</span></button>
+            <button class="lang-tile" data-lang="mni"><span class="lang-tile__code">MNI</span><span class="lang-tile__name">মৈতৈলোন্ (Manipuri)</span></button>
+            <button class="lang-tile" data-lang="brx"><span class="lang-tile__code">BRX</span><span class="lang-tile__name">बर' (Bodo)</span></button>
+            <button class="lang-tile" data-lang="sa"><span class="lang-tile__code">SA</span><span class="lang-tile__name">संस्कृतम् (Sanskrit)</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ VIEW: CIVILIAN (DEEP CASE ANALYSIS WIZARD) ═══ -->
+      <section class="view-panel" id="view-civilian">
+        <div class="search-section">
+          <div class="search-section__header" style="margin-bottom:20px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+              <span class="badge" style="background:rgba(212,175,55,0.15);color:var(--primary);border:1px solid var(--accent-gold);font-weight:700">WIZARD MODE</span>
+              <span style="font-size:12px;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase">Gemini LLM Query Expansion + Empirical Rollup</span>
+            </div>
+            <h1 class="headline-lg">Deep Case Analysis Wizard.</h1>
+            <p class="body-md text-muted">Input your structured legal grievance to run multi-reformulation precedent searches, compute empirical outcome probabilities, forecast judicial timelines, and estimate statutory costs.</p>
+          </div>
+
+          <!-- Structured Intake Form -->
+          <form class="search-form" id="civilian-form" style="background:var(--surface-bg);border:1px solid var(--border-subtle);border-radius:8px;padding:24px">
+            <!-- Row 1: Case Category + Jurisdiction + User Role -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:16px;margin-bottom:16px">
+              <div>
+                <label class="label-sm" for="wizard-case-type" style="display:block;margin-bottom:6px;font-weight:700">1. CASE CATEGORY / DOMAIN</label>
+                <select class="form-select" id="wizard-case-type" style="width:100%;height:44px;background:#fff;border:1px solid var(--border-subtle);border-radius:6px;padding:0 12px;font-size:14px;color:var(--text-main)">
+                  <option value="CONSUMER_REAL_ESTATE">🏠 Consumer Protection / Real Estate &amp; Builder Delay</option>
+                  <option value="CONSUMER_INSURANCE">🛡️ Consumer Insurance / Mediclaim Repudiation</option>
+                  <option value="TENANCY_PROPERTY">🔑 Tenancy &amp; Security Deposit Recovery</option>
+                  <option value="FINANCIAL_CRIME">💳 Financial Crime / Cheque Bounce (Sec 138 NI Act)</option>
+                  <option value="CRIMINAL_LAW">⚖️ Criminal Law &amp; Capital Sentencing</option>
+                  <option value="CRIMINAL_PROCEDURE">👮 Criminal Procedure / Arrest &amp; Bail Safeguards</option>
+                  <option value="CONSTITUTIONAL_LAW">📜 Constitutional Law &amp; Fundamental Rights</option>
+                  <option value="FAMILY_LAW">👨‍👩‍👦 Family Law / Maintenance (Sec 125 CrPC)</option>
+                  <option value="LABOUR_SERVICE">💼 Employment &amp; Labour / POSH Compliance</option>
+                  <option value="MEDICAL_MALPRACTICE">🩺 Medical Malpractice &amp; Hospital Negligence</option>
+                  <option value="MOTOR_ACCIDENT">🚗 Motor Accident Claims (MACT Compensation)</option>
+                  <option value="PROPERTY_ENCROACHMENT">🏞️ Property Encroachment &amp; Injunctions</option>
+                  <option value="ENVIRONMENTAL_DISASTER">🌱 Environmental Mass Tort &amp; Absolute Liability</option>
+                  <option value="GOVERNMENT_TORT_LIABILITY">🏛️ State Tort Liability &amp; Sovereign Immunity</option>
+                  <option value="GENERAL_CIVIL" selected>📂 General Civil / Commercial Contract Dispute</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="label-sm" for="wizard-jurisdiction" style="display:block;margin-bottom:6px;font-weight:700">2. FORUM / JURISDICTION (OPTIONAL)</label>
+                <select class="form-select" id="wizard-jurisdiction" style="width:100%;height:44px;background:#fff;border:1px solid var(--border-subtle);border-radius:6px;padding:0 12px;font-size:14px;color:var(--text-main)">
+                  <option value="All India" selected>🇮🇳 All India Official Judgments Repository</option>
+                  <option value="Supreme Court of India">🏛️ Supreme Court of India</option>
+                  <option value="Delhi High Court">🏛️ High Court of Delhi</option>
+                  <option value="Bombay High Court">🏛️ High Court of Bombay</option>
+                  <option value="Consumer Disputes Commission">⚖️ District / State Consumer Commission (DCDRC/SCDRC)</option>
+                  <option value="Saket District Court">⚖️ District Courts (Saket/Tis Hazari/City Civil)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="label-sm" style="display:block;margin-bottom:6px;font-weight:700">3. YOUR ROLE / PERSPECTIVE</label>
+                <div class="party-side-toggle" style="display:flex;background:#fff;border:1px solid var(--border-subtle);border-radius:6px;overflow:hidden;height:44px">
+                  <button type="button" class="party-side-btn active" data-side="Petitioner" style="flex:1;border:none;background:var(--primary);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px">
+                    <span>Petitioner / Plaintiff</span>
+                  </button>
+                  <button type="button" class="party-side-btn" data-side="Respondent" style="flex:1;border:none;background:#f3f4f6;color:var(--text-muted);font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px">
+                    <span>Respondent / Defendant</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Detailed Narrative Textarea -->
+            <div style="margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <label class="label-sm" for="situation-input" style="font-weight:700">4. DETAILED CASE NARRATIVE &amp; FACTS</label>
+                <span style="font-size:11.5px;color:var(--text-muted)">Be detailed: mention agreements, notices, timelines &amp; relief sought</span>
+              </div>
+              <textarea
+                class="search-form__textarea"
+                id="situation-input"
+                placeholder="Explain your situation in detail, like you would to an advocate. For example: 'Booked a 3BHK flat in 2020 with possession promised by Dec 2022. Builder has delayed handover by over 36 months, demanding extra construction charges. I have paid 90% consideration and want full refund with 18% statutory interest under RERA and Consumer Protection Act...'"
+                rows="4"
+                style="width:100%;padding:14px;border:1px solid var(--border-subtle);border-radius:6px;font-size:14.5px;line-height:1.5;background:#fff"
+              ></textarea>
+            </div>
+
+            <!-- Quick Presets -->
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px;align-items:center">
+              <span style="font-size:12px;font-weight:600;color:var(--text-muted)">Scenario Presets:</span>
+              <button type="button" class="btn btn--outline query-chip" style="padding:3px 10px;font-size:12px;border-radius:12px" data-category="CONSUMER_REAL_ESTATE" data-side="Petitioner" data-query="Builder delayed flat possession by 3 years demanding escalation costs, homebuyer seeking complete refund with statutory interest under RERA and CPA">🏠 Builder delay (3 yrs)</button>
+              <button type="button" class="btn btn--outline query-chip" style="padding:3px 10px;font-size:12px;border-radius:12px" data-category="TENANCY_PROPERTY" data-side="Petitioner" data-query="Landlord refusing to refund ₹65,000 security deposit after tenant vacated premises with 1 month advance notice">🔑 Security deposit withheld</button>
+              <button type="button" class="btn btn--outline query-chip" style="padding:3px 10px;font-size:12px;border-radius:12px" data-category="MEDICAL_MALPRACTICE" data-side="Respondent" data-query="Doctor defending against medical malpractice allegation following standard clinical protocol during emergency surgical procedure">🩺 Doctor defense (Bolam rule)</button>
+              <button type="button" class="btn btn--outline query-chip" style="padding:3px 10px;font-size:12px;border-radius:12px" data-category="FINANCIAL_CRIME" data-side="Petitioner" data-query="Cheque bounced dishonoured due to insufficient funds, statutory legal demand notice issued under Section 138 Negotiable Instruments Act">💳 Cheque bounce 138</button>
+              <button type="button" class="btn btn--outline query-chip" style="padding:3px 10px;font-size:12px;border-radius:12px" data-category="CONSUMER_INSURANCE" data-side="Petitioner" data-query="Insurance company repudiated cashless hospitalization claim citing pre-existing hypertension condition without documentary proof">🛡️ Mediclaim repudiation</button>
+            </div>
+
+            <!-- Submit CTA -->
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:12px;border-top:1px solid var(--border-subtle)">
+              <div style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:6px">
+                <span class="material-symbols-outlined" style="font-size:16px;color:var(--accent-gold)">auto_awesome</span>
+                <span>Includes Gemini 3.6 Flash query expansion + full-corpus rollup calculation</span>
+              </div>
+              <button type="submit" class="btn btn--primary" id="civilian-search-btn" style="padding:10px 24px;font-weight:700;letter-spacing:0.04em">
+                <span class="material-symbols-outlined" style="font-size:20px">query_stats</span>
+                RUN DEEP CASE ANALYSIS
+              </button>
+            </div>
+          </form>
+
+          <!-- Disclaimer Notice -->
+          <div class="disclaimer" style="margin-top:16px">
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--accent-gold)">info</span>
+              <span><strong>Notice:</strong> Statistical analysis is computed from empirical judicial benchmarks for research and does not constitute formal legal advice.</span>
+            </div>
+            <a class="footer__link" href="https://nalsa.gov.in/lsams/" target="_blank" rel="noopener">Find Legal Aid Near You &rarr;</a>
+          </div>
+
+          <!-- Loading Overlay -->
+          <div class="loading-overlay" id="civilian-loading">
+            <span class="spinner"></span>
+            <div style="text-align:left">
+              <div style="font-weight:700;font-size:15px;color:var(--primary)">Running Deep Case Diagnostic Pipeline...</div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px">Expanding reformulations via Gemini &bull; Scraping official eCourts &amp; Kanoon &bull; Computing statistical rollup (N)...</div>
+            </div>
+          </div>
+
+          <!-- ═══ STEP 2 & 3: STATISTICAL ROLLUP DASHBOARD ═══ -->
+          <div id="wizard-statistical-rollup" class="hidden" style="margin:24px 0"></div>
+
+          <!-- AI Summary -->
+          <div class="ai-summary hidden" id="civilian-ai-summary"></div>
+
+          <!-- Reranked Precedents List -->
+          <div id="civilian-results" style="margin-top:20px"></div>
+        </div>
+      </section>
+
+      <!-- ═══ VIEW: CORPORATE ═══ -->
+      <section class="view-panel" id="view-corporate">
+        <div style="margin-bottom:24px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+            <div>
+              <h1 class="headline-lg">Company Litigation &amp; Lawsuit Intelligence.</h1>
+              <p class="body-md text-muted">Search any Indian enterprise, developer, insurer, or corporation to surface active and precedent court filings.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;max-width:640px">
+              <input class="form-input" type="text" id="entity-name-input" placeholder="Search company (e.g. Tata Motors, DLF, Reliance, SBI, HDFC)..." style="flex:1;min-width:240px" />
+              <select class="form-select" id="corporate-court-select" style="max-width:220px">
+                <!-- Populated via API -->
+              </select>
+              <button class="btn btn--primary" id="track-entity-btn">
+                <span class="material-symbols-outlined" style="font-size:18px">search</span> Search &amp; Track
+              </button>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center">
+            <span style="font-size:12px;font-weight:600;color:var(--text-muted)">Trending Litigants:</span>
+            <button type="button" class="btn btn--outline company-chip" style="padding:3px 9px;font-size:11.5px;border-radius:12px" data-company="Tata Motors">Tata Motors</button>
+            <button type="button" class="btn btn--outline company-chip" style="padding:3px 9px;font-size:11.5px;border-radius:12px" data-company="DLF">DLF Homes</button>
+            <button type="button" class="btn btn--outline company-chip" style="padding:3px 9px;font-size:11.5px;border-radius:12px" data-company="Reliance Industries">Reliance</button>
+            <button type="button" class="btn btn--outline company-chip" style="padding:3px 9px;font-size:11.5px;border-radius:12px" data-company="State Bank of India">SBI</button>
+            <button type="button" class="btn btn--outline company-chip" style="padding:3px 9px;font-size:11.5px;border-radius:12px" data-company="HDFC Bank">HDFC Bank</button>
+            <button type="button" class="btn btn--outline company-chip" style="padding:3px 9px;font-size:11.5px;border-radius:12px" data-company="Pioneer Urban Land">Pioneer Urban</button>
+          </div>
+        </div>
+
+        <!-- Metrics -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <p class="label-sm text-muted">TRACKED ENTITIES</p>
+            <div style="margin-top:8px">
+              <span class="metric-card__value" id="metric-entities">0</span>
+            </div>
+          </div>
+          <div class="metric-card metric-card--highlight">
+            <p class="label-sm text-muted">TOTAL PROCEEDINGS FOUND</p>
+            <div style="margin-top:8px">
+              <span class="metric-card__value metric-card__value--gold" id="metric-cases">0</span>
+            </div>
+          </div>
+          <div class="metric-card" style="display:flex;align-items:center;justify-content:center">
+            <button class="btn btn--outline" id="run-check-btn" style="width:100%;padding:14px">
+              <span class="material-symbols-outlined" style="font-size:18px">bolt</span>
+              Run live court sync
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading-overlay" id="corporate-loading">
+          <span class="spinner"></span>
+          <span>Querying official eCourts / High Court / eSCR judicial repositories...</span>
+        </div>
+
+        <!-- Company Lawsuit Search Results Container -->
+        <div id="company-search-results-section" style="margin-bottom:28px"></div>
+
+        <!-- Tracked Entities Table -->
+        <div class="data-section">
+          <div class="data-section__header">
+            <h2 style="font-family:var(--font-display);font-size:18px;font-weight:600">Tracked Corporate Entities &amp; Jurisdictions</h2>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn--icon" title="Export CSV" id="export-btn">
+                <span class="material-symbols-outlined" style="font-size:18px">download</span> Export
+              </button>
+            </div>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Entity Name</th>
+                  <th>Target Jurisdiction</th>
+                  <th>Proceedings</th>
+                  <th>Status</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="entities-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Docket Results Table -->
+        <div class="data-section hidden" id="docket-results-section" style="margin-top:24px">
+          <div class="data-section__header">
+            <h2 style="font-family:var(--font-display);font-size:18px;font-weight:600">Official Court Proceedings &amp; Dockets</h2>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Case Number</th>
+                  <th>Court Complex</th>
+                  <th>Parties</th>
+                  <th>Status</th>
+                  <th>Next Hearing / Date</th>
+                  <th style="text-align:right">Official Order PDF</th>
+                </tr>
+              </thead>
+              <tbody id="dockets-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ VIEW: LEGAL TOOLS & CALCULATORS ═══ -->
+      <section class="view-panel" id="view-tools">
+        <div style="text-align:center;margin-bottom:28px">
+          <div class="official-gov-badge" style="margin-bottom:10px">
+            <span class="material-symbols-outlined" style="font-size:16px;color:var(--accent-gold-dim)">calculate</span>
+            Statutory Legal Calculators &amp; Preparation Engines
+          </div>
+          <h1 class="headline-lg">Judicial Intelligence &amp; Practice Tools.</h1>
+          <p class="body-md text-muted">Deterministic rule-based calculators, statutory timelines, duration benchmarks, and procedural checklists.</p>
+        </div>
+
+        <!-- Tool Selection Sub-nav -->
+        <div class="tool-tabs-bar" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px">
+          <button class="btn btn--primary tool-sub-tab" data-tool="duration" id="subtab-duration">
+            <span class="material-symbols-outlined" style="font-size:16px">hourglass_empty</span> Stage Duration
+          </button>
+          <button class="btn btn--outline tool-sub-tab" data-tool="limitation" id="subtab-limitation">
+            <span class="material-symbols-outlined" style="font-size:16px">event_busy</span> Limitation Calculator
+          </button>
+          <button class="btn btn--outline tool-sub-tab" data-tool="checklist" id="subtab-checklist">
+            <span class="material-symbols-outlined" style="font-size:16px">checklist</span> Hearing Checklist
+          </button>
+          <button class="btn btn--outline tool-sub-tab" data-tool="jurisdiction" id="subtab-jurisdiction">
+            <span class="material-symbols-outlined" style="font-size:16px">account_balance</span> Jurisdiction Finder
+          </button>
+          <button class="btn btn--outline tool-sub-tab" data-tool="costs" id="subtab-costs">
+            <span class="material-symbols-outlined" style="font-size:16px">payments</span> Cost Estimator
+          </button>
+          <button class="btn btn--outline tool-sub-tab" data-tool="glossary" id="subtab-glossary">
+            <span class="material-symbols-outlined" style="font-size:16px">menu_book</span> Legal Jargon Glossary
+          </button>
+        </div>
+
+        <!-- 1. DURATION PREDICTOR TOOL -->
+        <div class="tool-card-panel" id="tool-panel-duration">
+          <div class="tool-header">
+            <h2 style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--primary)">Stage-by-Stage Duration Predictor</h2>
+            <p class="body-md text-muted">Empirical judicial duration estimates bucketed by court complex and dispute type.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin:20px 0;align-items:flex-end" class="responsive-tool-grid">
+            <div>
+              <label class="label-sm" for="duration-court-select">TARGET COURT COMPLEX</label>
+              <select class="form-select" id="duration-court-select">
+                <option value="DELHI_SAKET">South Delhi District Court (Saket Complex)</option>
+                <option value="DELHI_TIS_HAZARI">Central Delhi District Court (Tis Hazari Complex)</option>
+                <option value="MUMBAI_CITY_CIVIL">Mumbai City Civil &amp; Sessions Court</option>
+                <option value="BENGALURU_URBAN">Bengaluru Urban City Civil Court</option>
+              </select>
+            </div>
+            <div>
+              <label class="label-sm" for="duration-case-select">CASE CATEGORY</label>
+              <select class="form-select" id="duration-case-select">
+                <option value="CONSUMER_DISPUTE">Consumer Dispute (CPA 2019 / Builder / Service)</option>
+                <option value="CHEQUE_BOUNCE">Cheque Bounce (Section 138 NI Act)</option>
+                <option value="COMMERCIAL_SUIT">Commercial Suit (Commercial Courts Act)</option>
+                <option value="CIVIL_RECOVERY">Civil Suit (Money Recovery / Contract)</option>
+                <option value="LABOUR_DISPUTE">Labour / Wrongful Retrenchment</option>
+              </select>
+            </div>
+            <button class="btn btn--primary" id="btn-run-duration" style="height:42px">
+              <span class="material-symbols-outlined" style="font-size:18px">timeline</span> Estimate Timeline
+            </button>
+          </div>
+
+          <div id="duration-output" style="margin-top:20px"></div>
+        </div>
+
+        <!-- 2. LIMITATION CALCULATOR TOOL -->
+        <div class="tool-card-panel hidden" id="tool-panel-limitation">
+          <div class="tool-header">
+            <h2 style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--primary)">Statutory Limitation &amp; Deadline Calculator</h2>
+            <p class="body-md text-muted">Deterministic rule-based computation of mandatory filing deadlines under Indian limitation statutes.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin:20px 0;align-items:flex-end" class="responsive-tool-grid">
+            <div>
+              <label class="label-sm" for="limitation-category-select">LEGAL CAUSE OF ACTION / CLAIM TYPE</label>
+              <select class="form-select" id="limitation-category-select">
+                <!-- Populated via API -->
+              </select>
+            </div>
+            <div>
+              <label class="label-sm" for="limitation-date-input">CAUSE OF ACTION / INCIDENT DATE</label>
+              <input type="date" class="form-input" id="limitation-date-input" style="height:42px" />
+            </div>
+            <button class="btn btn--primary" id="btn-run-limitation" style="height:42px">
+              <span class="material-symbols-outlined" style="font-size:18px">event_available</span> Calculate Deadline
+            </button>
+          </div>
+
+          <div id="limitation-output" style="margin-top:20px"></div>
+        </div>
+
+        <!-- 3. HEARING CHECKLIST TOOL -->
+        <div class="tool-card-panel hidden" id="tool-panel-checklist">
+          <div class="tool-header">
+            <h2 style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--primary)">What to Bring to Your Next Hearing</h2>
+            <p class="body-md text-muted">Personalized judicial checklist generated from procedural requirements and courtroom practice.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin:20px 0;align-items:flex-end" class="responsive-tool-grid">
+            <div>
+              <label class="label-sm" for="checklist-stage-select">CURRENT PROCEEDING STAGE</label>
+              <select class="form-select" id="checklist-stage-select">
+                <option value="STAGE_FILING">1. Filing &amp; Initial Admission Stage</option>
+                <option value="STAGE_SUMMONS">2. Summons &amp; Notice Service Stage</option>
+                <option value="STAGE_PLEADINGS">3. Pleadings &amp; Framing of Issues Stage</option>
+                <option value="STAGE_EVIDENCE">4. Evidence &amp; Witness Examination Stage</option>
+                <option value="STAGE_ARGUMENTS">5. Final Arguments &amp; Decree Stage</option>
+              </select>
+            </div>
+            <div>
+              <label class="label-sm" for="checklist-case-select">CASE TYPE</label>
+              <select class="form-select" id="checklist-case-select">
+                <option value="ALL_CASES">General / All Court Matters</option>
+              </select>
+            </div>
+            <button class="btn btn--primary" id="btn-run-checklist" style="height:42px">
+              <span class="material-symbols-outlined" style="font-size:18px">fact_check</span> Generate Checklist
+            </button>
+          </div>
+
+          <div id="checklist-output" style="margin-top:20px"></div>
+        </div>
+
+        <!-- 4. JURISDICTION FINDER TOOL -->
+        <div class="tool-card-panel hidden" id="tool-panel-jurisdiction">
+          <div class="tool-header">
+            <h2 style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--primary)">Jurisdiction &amp; Competent Forum Finder</h2>
+            <p class="body-md text-muted">Deterministic rule-based locator matching dispute domain and pecuniary claim to the competent court.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;margin:20px 0;align-items:flex-end" class="responsive-tool-grid">
+            <div>
+              <label class="label-sm" for="finder-domain-select">DISPUTE CATEGORY</label>
+              <select class="form-select" id="finder-domain-select">
+                <option value="CONSUMER_DISPUTE">Consumer Dispute (Deficiency/Refund/Product)</option>
+                <option value="COMMERCIAL_DISPUTE">Commercial Dispute (Business/Trade Contracts)</option>
+                <option value="CHEQUE_BOUNCE">Cheque Dishonour (Section 138 NI Act)</option>
+                <option value="LABOUR_SERVICE">Labour / Employment Grievance</option>
+                <option value="CRIMINAL_PROCEDURE">Criminal Proceeding / Arrest / Bail</option>
+                <option value="CIVIL_RECOVERY">General Civil Dispute / Recovery Suit</option>
+              </select>
+            </div>
+            <div>
+              <label class="label-sm" for="finder-claim-input">CLAIM / DISPUTE VALUE (₹ INR)</label>
+              <input type="number" class="form-input" id="finder-claim-input" placeholder="e.g. 2500000" value="2500000" style="height:42px" />
+            </div>
+            <div>
+              <label class="label-sm" for="finder-location-input">LOCATION (STATE / DISTRICT)</label>
+              <input type="text" class="form-input" id="finder-location-input" value="Delhi - South Delhi" style="height:42px" />
+            </div>
+            <button class="btn btn--primary" id="btn-run-jurisdiction" style="height:42px">
+              <span class="material-symbols-outlined" style="font-size:18px">account_balance</span> Find Forum
+            </button>
+          </div>
+
+          <div id="jurisdiction-output" style="margin-top:20px"></div>
+        </div>
+
+        <!-- 5. COST ESTIMATOR TOOL -->
+        <div class="tool-card-panel hidden" id="tool-panel-costs">
+          <div class="tool-header">
+            <h2 style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--primary)">Legal Cost &amp; Court Fee Estimator</h2>
+            <p class="body-md text-muted">Statutory court fee schedules, estimated counsel fee brackets, and cost-of-delay calculation.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;margin:20px 0;align-items:flex-end" class="responsive-tool-grid">
+            <div>
+              <label class="label-sm" for="cost-forum-select">FORUM TYPE</label>
+              <select class="form-select" id="cost-forum-select">
+                <option value="CONSUMER_COMMISSION">Consumer Commission (District / State / NCDRC)</option>
+                <option value="COMMERCIAL_COURT">Commercial Court (Civil Ad Valorem)</option>
+                <option value="MAGISTRATE_COURT">Magistrate Court (Cheque Bounce / Fixed)</option>
+                <option value="CIVIL_COURT">Civil Court (General Slabs)</option>
+              </select>
+            </div>
+            <div>
+              <label class="label-sm" for="cost-claim-input">CLAIM VALUE (₹ INR)</label>
+              <input type="number" class="form-input" id="cost-claim-input" placeholder="e.g. 1500000" value="1500000" style="height:42px" />
+            </div>
+            <div>
+              <label class="label-sm" for="cost-duration-input">ESTIMATED PROCEEDING (MONTHS)</label>
+              <input type="number" class="form-input" id="cost-duration-input" value="14" min="1" max="120" style="height:42px" />
+            </div>
+            <button class="btn btn--primary" id="btn-run-costs" style="height:42px">
+              <span class="material-symbols-outlined" style="font-size:18px">payments</span> Calculate Costs
+            </button>
+          </div>
+
+          <div id="costs-output" style="margin-top:20px"></div>
+        </div>
+
+        <!-- 6. LEGAL GLOSSARY TOOL -->
+        <div class="tool-card-panel hidden" id="tool-panel-glossary">
+          <div class="tool-header">
+            <h2 style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--primary)">Plain-Language Legal Jargon Glossary</h2>
+            <p class="body-md text-muted">Clear, accessible definitions for Indian procedural legal terms with real courtroom context.</p>
+          </div>
+
+          <div style="margin:20px 0">
+            <input type="text" class="form-input" id="glossary-search-input" placeholder="Search legal term (e.g. Vakalatnama, Ex-parte, Ratio Decidendi, Pleadings)..." style="max-width:480px;height:42px" />
+          </div>
+
+          <div id="glossary-grid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:14px;margin-top:16px">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ VIEW: "MY CASE" LIVE TRACKER (PART B) ═══ -->
+      <section class="view-panel" id="view-tracker">
+        <div style="margin-bottom:24px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+                <span class="badge" style="background:rgba(212,175,55,0.15);color:var(--primary);border:1px solid var(--accent-gold);font-weight:700">LIVE TRACKER</span>
+                <span style="font-size:12px;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase">eCourts Case Status + Gemini Change Explainer</span>
+              </div>
+              <h1 class="headline-lg">Your Live Case Docket.</h1>
+              <p class="body-md text-muted">Rapid retrieval of official filing status, automated hearing changes, Gemini plain-language order summaries, and proactive hearing prep checklists.</p>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn--outline" id="btn-poll-tracked-cases" style="padding:8px 16px;font-weight:600">
+                <span class="material-symbols-outlined" style="font-size:18px;color:var(--accent-gold)">sync</span> Poll &amp; Re-Check Cases
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 1: Register Case Form -->
+        <div style="background:var(--surface-bg);border:1px solid var(--border-subtle);border-radius:8px;padding:24px;margin-bottom:24px">
+          <h2 style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--primary);margin-bottom:12px;display:flex;align-items:center;gap:8px">
+            <span class="material-symbols-outlined" style="color:var(--accent-gold)">add_circle</span> Register Case for Live Tracking
+          </h2>
+
+          <form id="tracker-register-form">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:14px;margin-bottom:14px">
+              <div>
+                <label class="label-sm" for="tracker-cnr-input" style="display:block;margin-bottom:4px;font-weight:700">16-DIGIT CNR NUMBER (PREFERRED)</label>
+                <input class="form-input" type="text" id="tracker-cnr-input" placeholder="e.g. DLHC010012342023" style="width:100%;height:42px" maxlength="16" />
+              </div>
+              <div>
+                <label class="label-sm" for="tracker-case-no-input" style="display:block;margin-bottom:4px;font-weight:700">OR CASE NUMBER</label>
+                <input class="form-input" type="text" id="tracker-case-no-input" placeholder="e.g. CC/1042/2023 or CS 541/2022" style="width:100%;height:42px" />
+              </div>
+              <div>
+                <label class="label-sm" for="tracker-court-select" style="display:block;margin-bottom:4px;font-weight:700">COURT / FORUM</label>
+                <select class="form-select" id="tracker-court-select" style="width:100%;height:42px">
+                  <option value="District Consumer Disputes Redressal Commission (Saket, Delhi)">District Consumer Commission (Saket, Delhi)</option>
+                  <option value="High Court of Delhi">High Court of Delhi</option>
+                  <option value="High Court of Bombay">High Court of Bombay</option>
+                  <option value="Chief Metropolitan Magistrate (Tis Hazari, Delhi)">CMM Court (Tis Hazari, Delhi)</option>
+                  <option value="Supreme Court of India">Supreme Court of India</option>
+                </select>
+              </div>
+              <div>
+                <label class="label-sm" for="tracker-parties-input" style="display:block;margin-bottom:4px;font-weight:700">PARTIES / TITLE</label>
+                <input class="form-input" type="text" id="tracker-parties-input" placeholder="e.g. Ramesh Kumar v. DLF Universal Ltd." style="width:100%;height:42px" />
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--border-subtle);padding-top:12px">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                <span style="font-size:12px;font-weight:600;color:var(--text-muted)">Quick Presets:</span>
+                <button type="button" class="btn btn--outline tracker-preset-btn" style="padding:2px 8px;font-size:11.5px;border-radius:10px" data-cnr="DLST010048212023" data-caseno="CC/482/2023" data-court="District Consumer Commission (Saket, Delhi)" data-parties="Rohan Sharma v. Skyrise Builders Pvt. Ltd." data-type="CONSUMER_REAL_ESTATE">🏠 Rohan v. Skyrise (Consumer)</button>
+                <button type="button" class="btn btn--outline tracker-preset-btn" style="padding:2px 8px;font-size:11.5px;border-radius:10px" data-cnr="DLCT020084122022" data-caseno="NI/841/2022" data-court="Chief Metropolitan Magistrate (Tis Hazari, Delhi)" data-parties="Apex Traders v. Global Infotech" data-type="CHEQUE_BOUNCE">💳 Apex v. Global (Sec 138)</button>
+              </div>
+
+              <button type="submit" class="btn btn--primary" id="btn-register-case" style="padding:9px 20px;font-weight:700">
+                <span class="material-symbols-outlined" style="font-size:18px">bookmark_add</span> TRACK THIS CASE
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Section 2: Active Tracked Cases Docket List -->
+        <div style="margin-bottom:30px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2 style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--primary);margin:0">
+              Active Tracked Dockets (<span id="tracked-cases-count">0</span>)
+            </h2>
+          </div>
+
+          <div id="my-tracked-cases-container">
+            <!-- Populated via JS -->
+            <div style="background:#fff;border:1px solid var(--border-subtle);border-radius:8px;padding:32px;text-align:center;color:var(--text-muted)">
+              <span class="material-symbols-outlined" style="font-size:40px;color:var(--accent-gold);margin-bottom:8px">folder_open</span>
+              <p style="font-size:14px;margin:0">No cases currently tracked. Register your case above with CNR or Case Number to start live monitoring.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Gemini Plain-Language Change Notifications -->
+        <div style="background:#fff;border:1px solid var(--border-subtle);border-radius:8px;padding:24px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--border-subtle);padding-bottom:10px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="material-symbols-outlined" style="color:var(--accent-gold);font-size:22px">notifications_active</span>
+              <h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--primary);margin:0">
+                Recent Docket Changes &amp; Plain-Language Explanations
+              </h3>
+            </div>
+            <span class="badge" style="background:rgba(212,175,55,0.12);color:var(--primary);border:1px solid var(--accent-gold);font-weight:700;font-size:11.5px">
+              Powered by Gemini Explainer
+            </span>
+          </div>
+
+          <div id="my-case-notifications-container">
+            <!-- Populated via JS -->
+            <p style="font-size:13px;color:var(--text-muted);margin:0">No new docket changes detected. The polling daemon automatically monitors court updates.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══ IN-APP PDF VIEWER MODAL ═══ -->
+  <div class="modal-overlay" id="pdf-modal">
+    <div class="modal pdf-modal-container">
+      <div class="pdf-modal__header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="material-symbols-outlined" style="color:var(--accent-gold-dim)">picture_as_pdf</span>
+          <span style="font-weight:600;color:var(--primary)" id="pdf-modal-title">Official Court Document</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <a class="btn btn--primary" id="pdf-download-link" href="#" download style="padding:6px 12px;font-size:12px;text-decoration:none">
+            <span class="material-symbols-outlined" style="font-size:16px">download</span> Download PDF
+          </a>
+          <button class="btn btn--icon" id="pdf-modal-close-btn">
+            <span class="material-symbols-outlined" style="font-size:18px">close</span>
+          </button>
+        </div>
+      </div>
+      <iframe class="pdf-modal__iframe" id="pdf-viewer-frame" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <!-- ═══ CAPTCHA MODAL ═══ -->
+  <div class="modal-overlay" id="captcha-modal">
+    <div class="modal" style="text-align:center">
+      <h3 class="modal__title">Official eCourts Verification</h3>
+      <p class="body-md text-muted">Please enter the security characters from the official court gateway:</p>
+      <img class="modal__image" id="captcha-image" src="" alt="Court CAPTCHA" />
+      <input class="modal__input" type="text" id="captcha-input" placeholder="Enter CAPTCHA" autocomplete="off" maxlength="8" />
+      <div class="modal__actions" style="justify-content:center">
+        <button class="btn btn--outline" id="captcha-cancel-btn">Cancel</button>
+        <button class="btn btn--primary" id="captcha-submit-btn">Submit to Court</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ HUMAN APPROVAL MODAL ═══ -->
+  <div class="modal-overlay" id="approval-modal">
+    <div class="modal">
+      <h3 class="modal__title">Human Approval Required</h3>
+      <p class="body-md text-muted" id="approval-message">This action requires explicit approval before execution.</p>
+      <div style="background:var(--surface-bg);padding:12px;border:1px solid var(--border-subtle);margin:12px 0;font-size:13px;color:var(--text-secondary)" id="approval-details"></div>
+      <div class="modal__actions">
+        <button class="btn btn--outline" id="approval-cancel-btn">Cancel</button>
+        <button class="btn btn--primary" id="approval-confirm-btn">Confirm Action</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ COMPANY LITIGATION STATS MODAL ═══ -->
+  <div class="modal-overlay" id="company-stats-modal">
+    <div class="modal" style="max-width:760px;width:90%">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--border-subtle);padding-bottom:12px">
+        <div>
+          <h3 class="modal__title" id="company-stats-title" style="margin-bottom:4px">Company Litigation Statistics</h3>
+          <span style="font-size:12px;color:var(--text-muted)" id="company-stats-subtitle">Official court docket analytics</span>
+        </div>
+        <span class="status-chip status-chip--active" id="company-stats-sample-badge" style="font-size:12px">Sample: N=0</span>
+      </div>
+
+      <div style="max-height:65vh;overflow-y:auto;padding-right:4px" id="company-stats-body">
+        <!-- Injected via JS -->
+      </div>
+
+      <div class="modal__actions" style="margin-top:16px">
+        <button class="btn btn--primary" id="company-stats-close-btn">Close Analytics</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TRANSPARENCY MODALS (Data Sources / Disclaimer / Privacy) ═══ -->
+  <div class="modal-overlay" id="transparency-modal">
+    <div class="modal" style="max-width:580px">
+      <h3 class="modal__title" id="transparency-title">Transparency</h3>
+      <div style="max-height:60vh;overflow-y:auto;font-size:14px;color:var(--text-secondary);line-height:1.6" id="transparency-content">
+        <!-- Injected via JS -->
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--primary" id="transparency-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ DEMO ADMIN TRAY ═══ -->
+  <div class="demo-tray">
+    <input type="checkbox" id="simulate-failure-toggle" style="accent-color:var(--accent-gold);cursor:pointer" />
+    <label for="simulate-failure-toggle" style="cursor:pointer">Simulate Portal Timeout</label>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <span style="font-family:var(--font-display);font-weight:700;color:var(--primary)">Legal Saathi</span>
+    <div class="footer__links">
+      <a class="footer__link" id="link-data-sources">Data Sources</a>
+      <a class="footer__link" id="link-disclaimer">Disclaimer</a>
+      <a class="footer__link" id="link-privacy">Privacy</a>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

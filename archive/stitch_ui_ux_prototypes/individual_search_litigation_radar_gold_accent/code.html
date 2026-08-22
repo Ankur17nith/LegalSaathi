@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Litigation Radar - Find Cases Like Yours</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "gold-accent": "#D4AF37",
+                        "surface-bright": "#f8f9fa",
+                        "primary-fixed-dim": "#aec7f6",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "secondary-fixed-dim": "#abcdcd",
+                        "on-tertiary-fixed-variant": "#6c391d",
+                        "surface-tint": "#465f88",
+                        "on-secondary-container": "#4a6a6a",
+                        "on-primary-container": "#708ab5",
+                        "surface-container-low": "#f3f4f5",
+                        "on-tertiary-container": "#b97958",
+                        "primary-fixed": "#d6e3ff",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "tertiary": "#180500",
+                        "on-secondary-fixed-variant": "#2c4c4c",
+                        "surface-container-high": "#e7e8e9",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "background": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "on-primary-fixed": "#001b3d",
+                        "secondary": "#446464",
+                        "inverse-primary": "#aec7f6",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed": "#c6e9e9",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "surface": "#f8f9fa",
+                        "on-secondary-fixed": "#002020",
+                        "tertiary-fixed": "#ffdbcb",
+                        "primary-container": "#002147",
+                        "primary": "#000a1e",
+                        "surface-container": "#edeeef",
+                        "tertiary-container": "#3d1500",
+                        "outline": "#74777f",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#44474e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "secondary-container": "#c6e9e9",
+                        "outline-variant": "#c4c6cf",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#341100",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-on-surface": "#f0f1f2",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e3e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md antialiased bg-surface-bright">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 max-w-container-max mx-auto bg-surface-bright border-b border-outline-variant flat no shadows">
+<div class="flex items-center gap-6">
+<span class="font-headline-md text-headline-md font-bold text-primary">Litigation Radar</span>
+<nav class="hidden md:flex items-center gap-6 mt-1">
+<a class="font-label-sm text-label-sm text-primary border-b-2 border-gold-accent pb-1 opacity-80 transition-opacity" href="#">Individual</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Business</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Lawyer</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-sm text-label-sm text-primary hover:text-primary transition-colors">Login</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="person">person</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full flex flex-col gap-12">
+<!-- Hero Section -->
+<section class="max-w-3xl mx-auto w-full text-center space-y-6 mt-8">
+<h1 class="font-display-lg text-display-lg text-primary font-bold">Find cases like yours.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Describe your situation in plain language to discover relevant legal precedents and understand potential outcomes.</p>
+</section>
+<!-- Search Input Section -->
+<section class="max-w-4xl mx-auto w-full bg-surface-container-lowest border border-outline-variant rounded p-6 shadow-sm">
+<form class="flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface uppercase" for="situation-description">Describe your situation</label>
+<textarea class="w-full bg-surface-bright border border-outline-variant rounded p-4 font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-none transition-colors" id="situation-description" placeholder="e.g., My landlord hasn't fixed the heating for three weeks despite repeated requests..." rows="4"></textarea>
+</div>
+<div class="flex flex-col md:flex-row gap-4 justify-between items-end">
+<div class="flex flex-col gap-2 w-full md:w-1/3">
+<label class="font-label-sm text-label-sm text-on-surface uppercase" for="jurisdiction">Jurisdiction</label>
+<select class="w-full bg-surface-bright border border-outline-variant rounded p-3 font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none" id="jurisdiction">
+<option value="">Select State/Region</option>
+<option value="ny">New York</option>
+<option value="ca">California</option>
+<option value="tx">Texas</option>
+</select>
+</div>
+<button class="w-full md:w-auto bg-gold-accent text-white font-label-sm text-label-sm uppercase px-8 py-4 rounded hover:bg-gold-accent/90 transition-colors flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="search">search</span>
+                        Search Cases
+                    </button>
+</div>
+</form>
+</section>
+<!-- Disclaimer Banner -->
+<section class="max-w-4xl mx-auto w-full bg-surface-container-low border border-outline-variant rounded p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gold-accent" data-icon="info">info</span>
+<p class="font-body-md text-body-md text-on-surface-variant">This is legal information, not legal advice.</p>
+</div>
+<a class="font-label-sm text-label-sm text-primary underline hover:text-primary-container transition-colors" href="#">Find legal aid near you</a>
+</section>
+<!-- Results Section -->
+<section class="max-w-4xl mx-auto w-full flex flex-col gap-6">
+<h2 class="font-headline-md text-headline-md text-primary border-b border-outline-variant pb-2">Relevant Precedents</h2>
+<div class="flex flex-col gap-4">
+<!-- Case Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded p-6 hover:border-primary transition-colors flex flex-col gap-4 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-secondary-fixed-dim opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Smith v. Realty Corp</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Housing Court • 2022 • New York</p>
+</div>
+<span class="inline-flex items-center px-2 py-1 rounded bg-gold-accent/10 border border-gold-accent text-primary font-label-sm text-[10px] uppercase">Tenant Favored</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">The court ruled in favor of the tenant, establishing that failure to provide adequate heating during winter months constitutes a breach of the warranty of habitability, resulting in a 30% rent abatement.</p>
+<div class="pt-2 border-t border-outline-variant/50 flex justify-end">
+<a class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1" href="#">
+                            View source judgment <span class="material-symbols-outlined text-[16px]" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+</article>
+<!-- Case Card 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded p-6 hover:border-primary transition-colors flex flex-col gap-4 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-surface-tint opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Johnson v. Urban Properties LLC</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Civil Court • 2021 • New York</p>
+</div>
+<span class="inline-flex items-center px-2 py-1 rounded bg-gold-accent/10 border border-gold-accent text-primary font-label-sm text-[10px] uppercase">Settled</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Parties reached a settlement prior to trial regarding repeated maintenance delays. Landlord agreed to immediate repairs and waived two months of rent in exchange for tenant dismissing claims of negligence.</p>
+<div class="pt-2 border-t border-outline-variant/50 flex justify-end">
+<a class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1" href="#">
+                            View source judgment <span class="material-symbols-outlined text-[16px]" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+</article>
+<!-- Case Card 3 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded p-6 hover:border-primary transition-colors flex flex-col gap-4 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-tertiary-fixed-dim opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">State ex rel. Davis v. Metro Housing</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Supreme Court App. Div. • 2019 • New York</p>
+</div>
+<span class="inline-flex items-center px-2 py-1 rounded bg-gold-accent/10 border border-gold-accent text-primary font-label-sm text-[10px] uppercase">Landlord Favored</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Appellate court reversed lower court decision, finding that the tenant failed to provide sufficient written notice of the defect as required by the specific lease terms before withholding rent.</p>
+<div class="pt-2 border-t border-outline-variant/50 flex justify-end">
+<a class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1" href="#">
+                            View source judgment <span class="material-symbols-outlined text-[16px]" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+</article>
+</div>
+<div class="flex justify-center mt-4">
+<button class="bg-surface-bright border border-outline-variant text-primary font-label-sm text-label-sm uppercase px-6 py-2 rounded hover:bg-surface-container-low transition-colors">
+                    Load More Cases
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-gutter px-margin-desktop flex flex-col md:flex-row justify-between items-center bg-surface-container-lowest border-t border-outline-variant flat no shadows gap-4">
+<div class="font-headline-md text-headline-md text-primary">Litigation Radar</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-center md:text-left">
+            © 2024 Litigation Radar. Institutional Reliability.
+        </div>
+<nav class="flex flex-wrap justify-center gap-4">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Data Sources</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">API Access</a>
+</nav>
+</footer>
+</body></html>

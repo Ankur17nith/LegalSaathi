@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lawyer View - Litigation Radar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-bright": "#f8f9fa",
+                        "primary-fixed-dim": "#aec7f6",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "secondary-fixed-dim": "#abcdcd",
+                        "on-tertiary-fixed-variant": "#6c391d",
+                        "surface-tint": "#465f88",
+                        "on-secondary-container": "#4a6a6a",
+                        "on-primary-container": "#708ab5",
+                        "surface-container-low": "#f3f4f5",
+                        "on-tertiary-container": "#b97958",
+                        "primary-fixed": "#d6e3ff",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "tertiary": "#180500",
+                        "on-secondary-fixed-variant": "#2c4c4c",
+                        "surface-container-high": "#e7e8e9",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "background": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "on-primary-fixed": "#001b3d",
+                        "secondary": "#446464",
+                        "inverse-primary": "#aec7f6",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed": "#c6e9e9",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "surface": "#f8f9fa",
+                        "on-secondary-fixed": "#002020",
+                        "tertiary-fixed": "#ffdbcb",
+                        "primary-container": "#002147",
+                        "primary": "#000a1e",
+                        "surface-container": "#edeeef",
+                        "tertiary-container": "#3d1500",
+                        "outline": "#74777f",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#44474e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "secondary-container": "#c6e9e9",
+                        "outline-variant": "#c4c6cf",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#341100",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-on-surface": "#f0f1f2",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e3e4"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "unit": "8px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-bright dark:bg-surface-dim border-b border-outline-variant dark:border-outline fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 max-w-container-max mx-auto left-0 right-0">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim" href="#">
+                Litigation Radar
+            </a>
+<nav class="hidden md:flex gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-sm text-label-sm uppercase tracking-widest" href="#">
+                    Individual
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-sm text-label-sm uppercase tracking-widest" href="#">
+                    Business
+                </a>
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 opacity-80 transition-opacity font-label-sm text-label-sm uppercase tracking-widest" href="#">
+                    Lawyer
+                </a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors">
+                Login
+            </button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a lawyer in a dark suit against a neutral studio background. The lighting is crisp and even, reflecting a high-end corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKrbhOoW6j9cNqYZJq-yFgyYfwlEsSemwijbyn7e5ZLzwKOmJ6OWCqy5fENLS0LA8-T56hdp5XyCzCAoj8S7Y7KQhYDvro8ZX45BDmWmTqimjzMSQZihqEk4KbVy_Bzg8BueNoJib4bX8JcqbwwlGteZl8ywUGI7tnVQgNVjbcDwEyiT6ScodAP1-1ZUENdRo14guSdT-T_EwXkusPn8PJEfYxGl9hCmVQz9K0huB_UOrK8wTgEusA"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="max-w-2xl mx-auto mt-12">
+<div class="mb-12 text-center">
+<h1 class="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-primary mb-4">Your case docket.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Rapid retrieval of filing status and upcoming hearings.</p>
+</div>
+<!-- Search Input -->
+<div class="relative mb-16">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface rounded-none border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-lg text-body-lg text-on-surface placeholder-on-surface-variant/50" placeholder="Enter Case Number or CNR" type="text"/>
+</div>
+<!-- Result Card (Bento/Glassmorphism style approach, but keeping within the Old Money strictness) -->
+<div class="bg-surface border border-outline-variant border-t-4 border-t-[#D4AF37] p-8 relative overflow-hidden group">
+<!-- Decorative subtle corner accent -->
+<div class="absolute top-0 right-0 w-16 h-16 bg-surface-container-high -mr-8 -mt-8 rotate-45 transform opacity-50 group-hover:bg-primary-fixed transition-colors duration-500"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="inline-block px-2 py-1 bg-surface-container-high text-on-surface border-l-2 border-[#D4AF37] font-label-sm text-label-sm uppercase tracking-widest mb-3">Active Case</span>
+<h2 class="font-headline-md text-headline-md text-primary mb-1">Estate of H. Vance v. Sterling Trust</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">New York Supreme Court, Commercial Division</p>
+</div>
+<div class="text-right">
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Case Number</span>
+<span class="font-body-md text-body-md font-bold text-primary">651234/2023</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-8 mb-8 pt-6 border-t border-outline-variant">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Next Hearing Date</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#D4AF37]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-lg text-body-lg text-primary font-bold">October 24, 2024</span>
+</div>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Latest Status</span>
+<p class="font-body-md text-body-md text-on-surface">Motion for Summary Judgment Pending. Awaiting opposing counsel response.</p>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant flex justify-end">
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary-container transition-colors rounded-DEFAULT">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                        Download Order PDF
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant dark:border-outline w-full py-gutter px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center mt-auto">
+<div class="mb-4 md:mb-0">
+<span class="font-headline-md text-headline-md text-primary">Litigation Radar</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">© 2024 Litigation Radar. Institutional Reliability.</p>
+</div>
+<div class="flex gap-6 flex-wrap justify-center">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+                Terms of Service
+            </a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+                Privacy Policy
+            </a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+                Data Sources
+            </a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+                API Access
+            </a>
+</div>
+</footer>
+</body></html>

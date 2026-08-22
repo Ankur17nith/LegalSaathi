@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Corporate View - Litigation Radar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#f8f9fa",
+                      "primary-fixed-dim": "#aec7f6",
+                      "on-primary-fixed-variant": "#2d476f",
+                      "secondary-fixed-dim": "#abcdcd",
+                      "on-tertiary-fixed-variant": "#6c391d",
+                      "surface-tint": "#465f88",
+                      "on-secondary-container": "#4a6a6a",
+                      "on-primary-container": "#708ab5",
+                      "surface-container-low": "#f3f4f5",
+                      "on-tertiary-container": "#b97958",
+                      "primary-fixed": "#d6e3ff",
+                      "tertiary-fixed-dim": "#ffb691",
+                      "tertiary": "#180500",
+                      "on-secondary-fixed-variant": "#2c4c4c",
+                      "surface-container-high": "#e7e8e9",
+                      "error": "#ba1a1a",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "background": "#f8f9fa",
+                      "on-background": "#191c1d",
+                      "on-primary-fixed": "#001b3d",
+                      "secondary": "#446464",
+                      "inverse-primary": "#aec7f6",
+                      "inverse-surface": "#2e3132",
+                      "secondary-fixed": "#c6e9e9",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#191c1d",
+                      "surface": "#f8f9fa",
+                      "on-secondary-fixed": "#002020",
+                      "tertiary-fixed": "#ffdbcb",
+                      "primary-container": "#002147",
+                      "primary": "#000a1e",
+                      "surface-container": "#edeeef",
+                      "tertiary-container": "#3d1500",
+                      "outline": "#74777f",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#44474e",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#d9dadb",
+                      "secondary-container": "#c6e9e9",
+                      "outline-variant": "#c4c6cf",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#341100",
+                      "surface-variant": "#e1e3e4",
+                      "inverse-on-surface": "#f0f1f2",
+                      "error-container": "#ffdad6",
+                      "surface-container-highest": "#e1e3e4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "margin-desktop": "40px",
+                      "margin-mobile": "16px",
+                      "container-max": "1280px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Playfair Display"],
+                      "headline-lg-mobile": ["Playfair Display"],
+                      "label-sm": ["Inter"],
+                      "headline-lg": ["Playfair Display"],
+                      "body-lg": ["Inter"],
+                      "display-lg": ["Playfair Display"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        [data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        .loading-spinner {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased pt-16 min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 max-w-container-max mx-auto bg-surface-bright dark:bg-surface-dim text-primary dark:text-primary-fixed-dim font-headline-md text-headline-md font-label-sm text-label-sm border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Litigation Radar</span>
+</div>
+<div class="hidden md:flex flex-1 justify-center gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">Individual</a>
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 opacity-80 transition-opacity" href="#">Business</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">Lawyer</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-low border border-outline-variant rounded px-3 py-1">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm p-0 w-32 placeholder-on-surface-variant" placeholder="Search..." type="text"/>
+</div>
+<button class="font-label-sm text-label-sm text-primary border border-outline-variant px-4 py-2 rounded hover:bg-surface-container-low transition-colors">Login</button>
+<img class="w-8 h-8 rounded-full border border-outline-variant object-cover hidden sm:block" data-alt="A small, professional user profile avatar showing a minimalist silhouette or corporate monogram in high contrast. The image is set against a pristine light-mode background, exuding a polished, archival aesthetic suitable for a legal technology platform. High-end lighting and clean edges emphasize institutional reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwC35U7gq1zMr1gcfrLqnVnOn4hOQt714ui2EqD8AlJo-qXSIdp2O0zWith-dhiSLpwxxVRN2N-VTU2wypN5pRzcJ_6kahfk63vorJ2gAp1-pntdeWOHxdHLIefb-YwUSiVO3QqXzl0eahQiVaEGpxq56xtO798_bspcIyME2eg9kU7uNUMTWgrDgLwBv5pZTtLgV90CiakjN9mQ8RwufYI2ngA-yHl0ZcLJgJ-1vOgDNnZ7zfWVNH"/>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12">
+<!-- Header & Action Area -->
+<header class="mb-8 flex flex-col md:flex-row md:justify-between md:items-end gap-6">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-2">Track litigation risk.</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Monitor entities for new filings and status changes across jurisdictions.</p>
+</div>
+<div class="w-full md:w-96 flex gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm" data-icon="corporate_fare">corporate_fare</span>
+<input class="w-full bg-surface border border-outline-variant rounded pl-9 pr-4 py-2.5 font-body-md text-body-md focus:border-primary focus:ring-0 transition-colors" placeholder="Add entity to track..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded font-label-sm text-label-sm hover:bg-primary-container transition-colors">Track</button>
+</div>
+</header>
+<!-- Metrics Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-surface border border-outline-variant rounded p-6">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Active Entities</p>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-display-lg text-primary">12</span>
+<span class="font-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span> +2 this month</span>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant border-t-2 border-t-[#D4AF37] rounded p-6">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">New Filings (7d)</p>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-display-lg text-[#D4AF37]">3</span>
+<span class="text-xs bg-surface text-[#9c8129] border border-[#D4AF37] px-2 py-1 rounded font-label-sm">High Priority</span>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant rounded p-6 flex flex-col justify-center items-start gap-4">
+<button class="w-full flex justify-center items-center gap-2 bg-surface border border-slate-300 rounded py-3 font-label-sm text-label-sm text-primary hover:bg-surface-container-low transition-colors group">
+<span class="material-symbols-outlined loading-spinner text-sm hidden group-hover:inline-block" data-icon="sync">sync</span>
+<span class="group-hover:hidden material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+<span class="group-hover:hidden">Run check now</span>
+<span class="hidden group-hover:inline-block text-on-surface-variant">Searching High Court...</span>
+</button>
+</div>
+</div>
+<!-- Tracked Entities Table -->
+<section class="bg-surface border border-outline-variant rounded overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h2 class="font-headline-md text-headline-md text-primary">Tracked Entities</h2>
+<div class="flex gap-2">
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span></button>
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm" data-icon="download">download</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-8"></th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Case Number</th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Court</th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Filing Date</th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Parties</th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Source</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="border-b border-outline-variant hover:bg-surface-bright transition-colors cursor-pointer group" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<td class="p-4 text-outline"><span class="material-symbols-outlined text-sm group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span></td>
+<td class="p-4 font-medium text-primary">1:24-cv-00142</td>
+<td class="p-4">SDNY</td>
+<td class="p-4">Oct 24, 2024</td>
+<td class="p-4">Acme Corp v. Global Logistics</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded text-xs font-label-sm bg-[#D4AF37] text-white">New Filing</span>
+</td>
+<td class="p-4 text-right"><a class="text-primary hover:underline" href="#"><span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span></a></td>
+</tr>
+<!-- Expanded Detail 1 -->
+<tr class="hidden bg-surface-container-low border-b border-outline-variant">
+<td class="p-6" colspan="7">
+<div class="grid grid-cols-2 gap-6 pl-8">
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Nature of Suit</h4>
+<p class="font-body-md text-body-md">Breach of Contract (Commercial)</p>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Counsel</h4>
+<p class="font-body-md text-body-md">Smith &amp; Wesson LLP (Plaintiff)</p>
+</div>
+<div class="col-span-2">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Summary</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Alleged failure to deliver goods per the Q3 2024 agreement. Seeking compensatory damages of $4.2M.</p>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-outline-variant bg-surface-bright hover:bg-surface transition-colors cursor-pointer group" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<td class="p-4 text-outline"><span class="material-symbols-outlined text-sm group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span></td>
+<td class="p-4 font-medium text-primary">23-1194-CA</td>
+<td class="p-4">DE Chancery</td>
+<td class="p-4">Sep 12, 2023</td>
+<td class="p-4">Shareholders v. Board of Directors</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded text-xs font-label-sm bg-surface-container text-on-surface-variant border-l-2 border-outline">No Change</span>
+</td>
+<td class="p-4 text-right"><a class="text-primary hover:underline" href="#"><span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span></a></td>
+</tr>
+<!-- Expanded Detail 2 -->
+<tr class="hidden bg-surface-container-low border-b border-outline-variant">
+<td class="p-6" colspan="7">
+<div class="grid grid-cols-2 gap-6 pl-8">
+<div class="col-span-2">
+<p class="font-body-md text-body-md text-on-surface-variant">Motion to dismiss pending. Next hearing scheduled for Nov 15, 2024.</p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface-bright flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Showing 1-10 of 42 cases</span>
+<div class="flex gap-1">
+<button class="px-2 py-1 border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-low" disabled=""><span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span></button>
+<button class="px-2 py-1 border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-gutter px-margin-desktop flex flex-col md:flex-row justify-between items-center bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant dark:border-outline mt-auto">
+<div class="font-headline-md text-headline-md text-primary mb-4 md:mb-0">
+            Litigation Radar
+        </div>
+<div class="font-label-sm text-label-sm font-body-md text-body-md text-on-surface-variant dark:text-surface-variant mb-4 md:mb-0">
+            © 2024 Litigation Radar. Institutional Reliability.
+        </div>
+<div class="flex flex-wrap gap-4 font-label-sm text-label-sm">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">Data Sources</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">API Access</a>
+</div>
+</footer>
+</body></html>
