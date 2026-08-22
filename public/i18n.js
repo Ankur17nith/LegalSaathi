@@ -14,6 +14,11 @@
  *   - Persistent localStorage language selection
  *   - RTL support for Urdu, Kashmiri, Sindhi
  *   - Dynamic server-side translation helper for user-generated & search content
+ * 
+ * ⚠️ DEVELOPER CONVENTION / MANDATORY RULE:
+ *   All newly added user-facing text (buttons, labels, headers, modal text, status badges) MUST 
+ *   be routed through this central translation system using `data-i18n="key"` or `i18n.translateDynamicText()`.
+ *   Direct hardcoded text strings in components/HTML are strictly prohibited.
  */
 
 const SUPPORTED_LANGUAGES = [
@@ -89,6 +94,22 @@ const UI_TRANSLATIONS = {
     th_actions: "Actions",
     languages_section_title: "🌐 Accessible in 22 Official Indian Languages",
     languages_section_sub: "Select your preferred language to translate the entire portal, search results, and legal summaries.",
+    wizard_heading: "Deep Case Analysis Wizard",
+    wizard_subheading: "Input your structured legal grievance to run multi-reformulation precedent searches, compute empirical outcome probabilities, forecast judicial timelines, and estimate statutory costs.",
+    label_case_category: "1. CASE CATEGORY / DOMAIN",
+    label_jurisdiction: "2. FORUM / JURISDICTION (OPTIONAL)",
+    label_user_role: "3. YOUR ROLE / PERSPECTIVE",
+    label_case_narrative: "4. DETAILED CASE NARRATIVE & FACTS",
+    btn_run_analysis: "RUN DEEP CASE ANALYSIS",
+    rollup_title: "Empirical Precedent Diagnostic & Statistical Summary",
+    rollup_subtitle: "Aggregate statistics computed across matching verified court precedents",
+    stat_outcome: "OUTCOME FAVORABILITY",
+    stat_duration: "JUDICIAL DURATION FORECAST",
+    stat_court_fee: "STATUTORY COURT FEES",
+    stat_counsel_fee: "COUNSEL FEE ESTIMATE",
+    empirical_timelines: "EMPIRICAL STAGE TIMELINES",
+    decisive_factors: "CORRELATED DECISIVE LEGAL FACTORS",
+    relevant_judgments: "Relevant Official Judgments",
   },
 
   hi: {
@@ -118,6 +139,42 @@ const UI_TRANSLATIONS = {
     quick_queries: "त्वरित प्रश्न:",
     btn_search_official: "आधिकारिक रिपॉजिटरी में खोजें",
     notice_title: "सूचना:",
+    notice_body: "यह कानूनी जानकारी है, औपचारिक कानूनी सलाह नहीं।",
+    legal_aid_link: "अपने पास कानूनी सहायता खोजें →",
+    business_heading: "कंपनी मुकदमेबाजी और कानून संबंधी जानकारी।",
+    business_subheading: "किसी भी भारतीय उद्यम, डेवलपर, बीमाकर्ता या निगम के सक्रिय मामलों की खोज करें।",
+    company_search_placeholder: "कंपनी खोजें (जैसे टाटा मोटर्स, डीएलएफ, रिलायंस, एसबीआई, एचडीएफसी)...",
+    btn_search_track: "खोजें और ट्रैक करें",
+    trending_litigants: "प्रचलित वादी:",
+    tracked_entities: "ट्रैक की गई संस्थाएं",
+    total_proceedings: "कुल कार्यवाहियां पाई गईं",
+    run_court_sync: "लाइव कोर्ट सिंक चलाएं",
+    tracked_table_title: "ट्रैक की गई कॉर्पोरेट संस्थाएं और अधिकार क्षेत्र",
+    btn_export: "निर्यात करें",
+    th_entity: "संस्था का नाम",
+    th_jurisdiction: "अधिकार क्षेत्र",
+    th_proceedings: "कार्यवाहियां",
+    th_status: "स्थिति",
+    th_actions: "कार्रवाइयां",
+    languages_section_title: "🌐 22 आधिकारिक भारतीय भाषाओं में सुलभ",
+    languages_section_sub: "पूरे पोर्टल, खोज परिणामों और कानूनी सारांशों का अनुवाद करने के लिए अपनी पसंदीदा भाषा चुनें।",
+    wizard_heading: "गहन मामला विश्लेषण विज़ार्ड",
+    wizard_subheading: "अपनी संरचित कानूनी शिकायत दर्ज करें, पूर्व-निर्णयों की खोज करें, परिणाम संभावनाओं और न्यायिक समयसीमा की गणना करें।",
+    label_case_category: "1. मामला श्रेणी / क्षेत्र",
+    label_jurisdiction: "2. मंच / अधिकार क्षेत्र (वैकल्पिक)",
+    label_user_role: "3. आपकी भूमिका / परिप्रेक्ष्य",
+    label_case_narrative: "4. विस्तृत मामला विवरण और तथ्य",
+    btn_run_analysis: "गहन मामला विश्लेषण चलाएं",
+    rollup_title: "अनुभवजन्य पूर्व-निर्णय निदान और सांख्यिकीय सारांश",
+    rollup_subtitle: "सत्यापित अदालती पूर्व-निर्णयों पर आधारित कुल आंकड़े",
+    stat_outcome: "परिणाम अनुकूलता",
+    stat_duration: "न्यायिक अवधि का पूर्वानुमान",
+    stat_court_fee: "वैधानिक न्यायालय शुल्क",
+    stat_counsel_fee: "वकील शुल्क का अनुमान",
+    empirical_timelines: "अनुभवजन्य चरण समय-सीमा",
+    decisive_factors: "संबंधित निर्णायक कानूनी कारक",
+    relevant_judgments: "प्रासंगिक आधिकारिक निर्णय",
+  },
     notice_body: "यह कानूनी जानकारी है, कानूनी सलाह नहीं।",
     legal_aid_link: "अपने निकट कानूनी सहायता खोजें →",
     business_heading: "कंपनी मुकदमेबाजी और कानूनी आसूचना।",

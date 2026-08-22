@@ -1125,8 +1125,9 @@ async function searchOfficialJudgments(queryOrPayload) {
   }
 
   // Stage 3 & 4: Multi-Stage Hybrid Retrieval & Cross-Encoder Reranking
+  const targetDomain = geminiStructured?.legalDomain || extractedConcepts.domain;
   const searchInputForRank = geminiStructured?.englishTranslation || rawQuery;
-  const filteredResults = rankCorpus(searchInputForRank, combinedCorpus, resolvedAlias);
+  const filteredResults = rankCorpus(searchInputForRank, combinedCorpus, resolvedAlias, targetDomain);
 
   // Stage 5: Honest Rejection Logging if 0 results
   if (filteredResults.length === 0) {
@@ -1615,7 +1616,8 @@ async function analyzeCaseWithWizard(intakeData = {}) {
   }
 
   // 3. Score candidates across all reformulations
-  const allRanked = rankCorpus(primarySearchQuery, combinedCorpus, resolvedAlias);
+  const wizardTargetDomain = expansionResult.legalDomain || caseType;
+  const allRanked = rankCorpus(primarySearchQuery, combinedCorpus, resolvedAlias, wizardTargetDomain);
 
   // 4. Compute Full-Corpus Statistical Rollup (Score >= 0.45 candidates)
   const rollup = computeCorpusStatisticalRollup(allRanked, partySide, expansionResult.legalDomain || caseType);

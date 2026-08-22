@@ -1,57 +1,65 @@
 /*
- * style.css — Legal Saathi Design System
+ * style.css — Legal Saathi Design System (Google Stitch UI/UX Theme)
  * 
- * Brand: "Academic Traditionalism" + "High-End Minimalism"
- * Typography: Playfair Display (serif headers) + Inter (utility/body)
- * Palette: Deep navy (#0B1A30), warm whites, selective gold accents (#D4AF37)
- * Elevation: Tonal layering with low-contrast borders, no shadows
+ * Brand: "Academic Traditionalism" + "High-End Institutional Minimalism"
+ * Typography: Playfair Display (Serif Display Headers) + Inter (UI/Body) + Source Serif 4 (Legal Ratio/Quotes)
+ * Palette: Institutional Navy (#0D1C32), Warm Canvas (#F8F9FF), Regal Gold (#FED65B / #D4AF37)
+ * Elevation: Tonal layering, glassmorphic cards, low-contrast borders, subtle micro-animations
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
 
-/* ── Design Tokens ───────────────────────────────────────── */
+/* ── Design Tokens (Google Stitch UI/UX Integration) ─────── */
 
 :root {
-  /* Surfaces */
-  --surface-bg: #F8F9FA;
+  /* Surfaces & Canvas */
+  --surface-bg: #F8F9FF;
   --surface-card: #FFFFFF;
-  --surface-dim: #E7E8E9;
-  --surface-container: #EDEEEF;
-  --surface-container-low: #F3F4F5;
+  --surface-dim: #CCDBF3;
+  --surface-container: #E6EEFF;
+  --surface-container-low: #EFF4FF;
+  --surface-container-high: #DCE9FF;
+  --surface-container-highest: #D5E3FC;
 
-  /* Primary */
-  --primary: #0B1A30;
-  --primary-container: #002147;
+  /* Primary Institutional Navy */
+  --primary: #0D1C32;
+  --primary-container: #0D1C32;
   --on-primary: #FFFFFF;
+  --on-primary-container: #D6E3FF;
 
-  /* Secondary */
-  --secondary: #446464;
-  --secondary-container: #C6E9E9;
+  /* Secondary Regal Gold */
+  --secondary: #735C00;
+  --secondary-container: #FED65B;
+  --on-secondary-container: #745C00;
 
   /* Accent (Gold) */
   --accent-gold: #D4AF37;
+  --accent-gold-bright: #FED65B;
   --accent-gold-dim: #9C8129;
-  --accent-gold-bg: rgba(212, 175, 55, 0.08);
+  --accent-gold-bg: rgba(254, 214, 91, 0.12);
 
-  /* Text */
-  --text-primary: #191C1D;
-  --text-secondary: #44474E;
-  --text-muted: #75777D;
+  /* Text & Typography Colors */
+  --text-primary: #0D1C2E;
+  --text-secondary: #44474D;
+  --text-muted: #75777E;
   --text-inverse: #F0F1F2;
 
-  /* Borders */
-  --border-subtle: #E9ECEF;
+  /* Borders & Dividers */
+  --border-subtle: #C5C6CD;
   --border-default: #C5C6CD;
-  --border-focus: #0B1A30;
+  --border-focus: #0D1C32;
+  --outline-variant: #C5C6CD;
 
-  /* Status */
-  --status-success: #446464;
+  /* Status Chips */
+  --status-success: #137333;
+  --status-success-bg: rgba(19, 115, 51, 0.08);
   --status-error: #BA1A1A;
-  --status-error-bg: rgba(186, 26, 26, 0.06);
-  --status-warning: #D4AF37;
-  --status-info: #465F88;
+  --status-error-bg: rgba(186, 26, 26, 0.08);
+  --status-warning: #F59E0B;
+  --status-warning-bg: rgba(245, 158, 11, 0.10);
+  --status-info: #1A73E8;
 
-  /* Spacing */
+  /* Spacing Tokens */
   --space-unit: 8px;
   --space-xs: 4px;
   --space-sm: 8px;
@@ -65,14 +73,14 @@
   --margin-mobile: 16px;
 
   /* Radii */
-  --radius-sm: 2px;
-  --radius-default: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 4px;
+  --radius-default: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --radius-pill: 9999px;
 
-  /* Typography: Humanist Sans-Serif (Inter) for All UI & Body */
-  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Typography Scales */
+  --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-judgment: 'Source Serif 4', Georgia, serif;
 
@@ -173,6 +181,8 @@ body {
 
 /* ── Top Navigation Bar ──────────────────────────────────── */
 
+/* ── Top Navigation Bar (Google Stitch Navy Header) ───────── */
+
 .navbar {
   position: fixed;
   top: 0;
@@ -180,12 +190,13 @@ body {
   right: 0;
   z-index: 100;
   height: 64px;
-  background: var(--surface-card);
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--primary-container, #0D1C32);
+  border-bottom: 1px solid rgba(214, 227, 255, 0.15);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--margin-mobile);
+  box-shadow: 0 2px 10px rgba(13, 28, 50, 0.25);
 }
 
 @media (min-width: 768px) {
@@ -196,15 +207,21 @@ body {
 
 .navbar__brand {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
-  color: var(--primary);
+  color: #FFFFFF;
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   white-space: nowrap;
   flex-shrink: 0;
+  letter-spacing: -0.01em;
+}
+
+.navbar__brand .material-symbols-outlined {
+  color: var(--accent-gold-bright, #FED65B);
+  font-size: 26px;
 }
 
 .navbar__tabs {
@@ -212,18 +229,18 @@ body {
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: clamp(8px, 1.8vw, 24px);
+  gap: clamp(6px, 1.5vw, 20px);
   margin: 0 16px;
 }
 
 .navbar__tab {
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
   padding: 8px 14px;
-  border-radius: 6px;
+  border-radius: var(--radius-default);
   border: 1px solid transparent;
   cursor: pointer;
   background: none;
@@ -232,16 +249,15 @@ body {
 }
 
 .navbar__tab:hover {
-  color: var(--primary);
-  background: var(--surface-container-low);
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.10);
 }
 
 .navbar__tab--active {
-  color: var(--primary);
-  background: var(--surface-container);
-  border-color: var(--border-subtle);
+  color: #FFFFFF;
+  background: rgba(254, 214, 91, 0.15);
+  border: 1px solid var(--accent-gold-bright, #FED65B);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .navbar__right {
@@ -278,44 +294,53 @@ body {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Role Cards (Landing View) ───────────────────────────── */
+/* ── Landing Hero & Role Cards ───────────────────────────── */
 
 .landing-header {
   text-align: center;
   margin-bottom: var(--space-2xl);
+  padding: var(--space-xl) 0 var(--space-lg);
 }
 
 .landing-header__title {
-  margin-bottom: var(--space-xs);
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 48px);
+  color: var(--primary);
+  letter-spacing: -0.02em;
 }
 
 .landing-header__subtitle {
   color: var(--text-secondary);
+  font-size: 18px;
+  max-width: 680px;
+  margin: 0 auto;
 }
 
 .official-gov-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: rgba(11, 26, 48, 0.05);
-  border: 1px solid var(--border-subtle);
+  gap: 8px;
+  background: rgba(254, 214, 91, 0.15);
+  border: 1px solid var(--accent-gold);
   border-radius: var(--radius-pill);
-  padding: 4px 12px;
-  font-size: 12px;
-  font-weight: 600;
+  padding: 6px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
   color: var(--primary);
   margin-bottom: var(--space-md);
+  letter-spacing: 0.02em;
 }
 
 .role-cards {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
   align-items: stretch;
 }
@@ -329,22 +354,22 @@ body {
 .role-card {
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-default);
-  padding: 32px 24px 24px 24px;
+  border-radius: var(--radius-lg);
+  padding: 36px 28px 28px 28px;
   text-align: center;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  transition: all var(--transition-fast);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all var(--transition-normal);
+  box-shadow: 0 2px 8px rgba(13, 28, 50, 0.04);
 }
 
 .role-card:hover {
   border-color: var(--accent-gold);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(11, 26, 48, 0.08);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(13, 28, 50, 0.08);
 }
 
 .role-card__icon {
@@ -1465,7 +1490,79 @@ body {
 }
 
 .wizard-rollup-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 8px);
+  padding: var(--space-lg, 24px);
+  box-shadow: 0 1px 4px rgba(0, 10, 30, 0.04);
+  margin-bottom: var(--space-xl, 32px);
   animation: fadeInRollup 0.3s ease-out;
+}
+
+.wizard-rollup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--space-md, 16px);
+  margin-bottom: var(--space-lg, 24px);
+  flex-wrap: wrap;
+  gap: var(--space-sm, 12px);
+}
+
+.stat-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md, 16px);
+  margin-bottom: var(--space-lg, 24px);
+}
+
+.stat-tile {
+  background: var(--surface-bg, #f8f9fa);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 6px);
+  padding: var(--space-md, 16px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-tile__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.stat-tile__value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--primary);
+}
+
+.stat-subgrid-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.precedent-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--space-xl, 32px) 0 var(--space-md, 16px);
+  padding-bottom: var(--space-xs, 6px);
+  border-bottom: 2px solid var(--primary);
 }
 
 @keyframes fadeInRollup {

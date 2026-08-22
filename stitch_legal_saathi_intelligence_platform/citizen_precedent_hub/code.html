@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Citizen Precedent Search - Legal Saathi</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;family=Source+Serif+4:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#515f78",
+                        "surface": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed": "#ffe088",
+                        "outline-variant": "#c5c6cd",
+                        "surface-dim": "#ccdbf3",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-surface": "#233144",
+                        "on-tertiary-fixed": "#191c1d",
+                        "on-secondary-container": "#745c00",
+                        "primary-container": "#0d1c32",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9ff",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#b9c7e4",
+                        "outline": "#75777e",
+                        "on-primary-fixed-variant": "#39475f",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#d6e3ff",
+                        "tertiary": "#000000",
+                        "on-background": "#0d1c2e",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#d5e3fc",
+                        "on-surface-variant": "#44474d",
+                        "tertiary-container": "#191c1d",
+                        "on-primary-container": "#76849f",
+                        "surface-variant": "#d5e3fc",
+                        "on-secondary-fixed": "#241a00",
+                        "on-tertiary-container": "#828485",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-primary-fixed": "#0d1c32",
+                        "surface-bright": "#f8f9ff",
+                        "secondary": "#735c00",
+                        "secondary-fixed-dim": "#e9c349",
+                        "inverse-primary": "#b9c7e4",
+                        "on-surface": "#0d1c2e",
+                        "surface-container": "#e6eeff",
+                        "secondary-container": "#fed65b"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        base: "8px",
+                        "stack-md": "12px",
+                        "stack-lg": "24px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px",
+                        "section-gap": "80px",
+                        "stack-sm": "4px"
+                    },
+                    fontFamily: {
+                        "display-lg": ["Playfair Display"],
+                        "quote-text": ["\"Source Serif 4\""],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "data-mono": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    fontSize: {
+                        "display-lg": ["48px", { lineHeight: "60px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "quote-text": ["17px", { lineHeight: "26px", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "600" }],
+                        "data-mono": ["14px", { lineHeight: "20px", letterSpacing: "-0.01em", fontWeight: "500" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8F9FA; /* Paper background from style guide */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container shadow-sm border-b-0">
+<div class="flex items-center gap-gutter">
+<div class="flex items-center gap-2">
+<!-- Using the requested placeholder image for the logo area if desired, but text is mandated by JSON -->
+<span class="text-headline-md font-headline-md font-bold text-on-primary dark:text-inverse-primary">Legal Saathi</span>
+</div>
+<nav class="hidden md:flex items-center gap-stack-lg ml-stack-lg">
+<a class="text-on-primary dark:text-inverse-primary border-b-2 border-secondary-fixed pb-1 font-label-sm text-label-sm hover:text-secondary-fixed transition-colors duration-200" href="#">Citizen</a>
+<a class="text-on-primary/70 dark:text-on-primary-container/70 font-label-sm text-label-sm hover:text-secondary-fixed transition-colors duration-200" href="#">Business</a>
+<a class="text-on-primary/70 dark:text-on-primary-container/70 font-label-sm text-label-sm hover:text-secondary-fixed transition-colors duration-200" href="#">Tools</a>
+</nav>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="font-label-sm text-label-sm text-on-primary/70 dark:text-on-primary-container/70 hover:text-secondary-fixed transition-colors duration-200">Language</button>
+<div class="flex items-center gap-2">
+<button aria-label="Account" class="p-2 rounded-full hover:bg-surface-tint/20 transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button aria-label="Notifications" class="p-2 rounded-full hover:bg-surface-tint/20 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow pt-[80px] pb-section-gap px-gutter md:px-margin-desktop max-w-container-max mx-auto w-full flex flex-col md:flex-row gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-64 flex-shrink-0 flex flex-col gap-stack-lg">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md">
+<h3 class="font-label-sm text-label-sm text-on-surface mb-stack-md pb-stack-sm border-b border-outline-variant/30">Court Type</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary rounded-sm border-outline-variant focus:ring-secondary-fixed transition-colors" type="checkbox"/>
+<span class="font-body-md text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Supreme Court</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="form-checkbox h-4 w-4 text-primary rounded-sm border-outline-variant focus:ring-secondary-fixed transition-colors" type="checkbox"/>
+<span class="font-body-md text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">High Court</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary rounded-sm border-outline-variant focus:ring-secondary-fixed transition-colors" type="checkbox"/>
+<span class="font-body-md text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Tribunals</span>
+</label>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md">
+<h3 class="font-label-sm text-label-sm text-on-surface mb-stack-md pb-stack-sm border-b border-outline-variant/30">Year Range</h3>
+<div class="flex flex-col gap-3">
+<input class="w-full h-1 bg-surface-variant rounded-full appearance-none cursor-pointer accent-primary" max="2024" min="1950" type="range" value="2020"/>
+<div class="flex justify-between font-label-sm text-xs text-on-surface-variant">
+<span>1950</span>
+<span>2024</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md">
+<h3 class="font-label-sm text-label-sm text-on-surface mb-stack-md pb-stack-sm border-b border-outline-variant/30">Subject Area</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="form-checkbox h-4 w-4 text-primary rounded-sm border-outline-variant focus:ring-secondary-fixed transition-colors" type="checkbox"/>
+<span class="font-body-md text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Consumer</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary rounded-sm border-outline-variant focus:ring-secondary-fixed transition-colors" type="checkbox"/>
+<span class="font-body-md text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Property</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary rounded-sm border-outline-variant focus:ring-secondary-fixed transition-colors" type="checkbox"/>
+<span class="font-body-md text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Family</span>
+</label>
+</div>
+</div>
+<!-- Branding Image integration -->
+<div class="mt-auto hidden md:block">
+<img alt="Legal Saathi Identity" class="w-full object-contain rounded-lg border border-outline-variant opacity-80 mix-blend-multiply" data-alt="A sophisticated, minimalist logo for a legal tech platform featuring abstract scales of justice in deep navy and gold, set against a pristine white background. The style is modern corporate, exuding authority and clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6uGtaevk1BuTARoKGv5VT9kuDSFtGldYIzHfcgO1mYftuulNldc3OW-dntnHuvVJRNV0oVm51xTwi0jxadTpsqWzGNDpHPSSYK2bZ9uH_EeOJ8OSaQXSSE_PaFn7ZhKWhHsTZ5xOKUBF3itnJV4MRuZTw44puQ8p2tkrf0gfNY6cbwK28n5d0rIBF8nvvu5gI7sm99M2gJgRjnsTh9yLCpAeko8FVt26gYPnxSxsId9hRSrReiTRA_g"/>
+</div>
+</aside>
+<!-- Main Content (Search & Results) -->
+<section class="flex-grow flex flex-col gap-stack-lg">
+<!-- Search Hub -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-sm relative overflow-hidden">
+<!-- Subtle decorative background element -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-surface-variant rounded-full opacity-50 blur-3xl pointer-events-none"></div>
+<h1 class="font-headline-lg md:text-headline-lg text-headline-lg-mobile text-on-background mb-stack-sm relative z-10">Precedent Search Hub</h1>
+<p class="font-body-md text-on-surface-variant mb-stack-lg max-w-2xl relative z-10">Describe your legal situation in natural language. Our AI will analyze historical precedents to find the most relevant case laws for your context.</p>
+<div class="relative z-10">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant">search</span>
+<input class="w-full bg-surface border border-outline-variant rounded-lg py-4 pl-12 pr-32 font-body-lg text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" placeholder="e.g., Builder delay in flat possession beyond promised date..." type="text"/>
+<button class="absolute right-2 top-2 bottom-2 bg-primary text-on-primary px-6 rounded-md font-label-sm text-label-sm hover:bg-primary/90 transition-colors">Analyze</button>
+</div>
+<div class="mt-3 flex gap-2 flex-wrap">
+<span class="font-label-sm text-xs text-on-surface-variant self-center mr-2">Suggestions:</span>
+<button class="px-3 py-1 bg-surface-variant/30 border border-outline-variant/50 rounded-full font-label-sm text-xs text-on-surface hover:bg-surface-variant/60 transition-colors">RERA compensations</button>
+<button class="px-3 py-1 bg-surface-variant/30 border border-outline-variant/50 rounded-full font-label-sm text-xs text-on-surface hover:bg-surface-variant/60 transition-colors">Deficiency in service</button>
+</div>
+</div>
+</div>
+<!-- Results Feed -->
+<div class="flex flex-col gap-stack-md mt-stack-md">
+<div class="flex justify-between items-end mb-2 border-b border-outline-variant/50 pb-2">
+<h2 class="font-headline-md text-on-background">Relevant Precedents</h2>
+<span class="font-data-mono text-on-surface-variant">Showing top matches</span>
+</div>
+<!-- Result Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md hover:border-primary/30 transition-colors group flex flex-col md:flex-row gap-stack-md">
+<div class="flex-grow flex flex-col gap-2">
+<div class="flex items-center gap-3 mb-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-label-sm bg-surface-container-highest text-on-surface-variant border border-outline-variant/30">
+                                2023 INSC 123
+                            </span>
+<span class="font-data-mono text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">gavel</span> 2-Judge Bench
+                            </span>
+</div>
+<h3 class="font-headline-md text-lg text-on-surface group-hover:text-primary transition-colors">Pioneer Urban Land and Infrastructure Ltd. v. Govindan Raghavan</h3>
+<!-- Statute/Quote Block as requested in Style Guide -->
+<blockquote class="border-l-2 border-secondary-fixed pl-4 my-2 py-1">
+<p class="font-quote-text text-quote-text text-on-surface-variant italic">
+                                "A builder cannot force a buyer to take possession of a flat if it has been delayed unreasonably. The buyer has the absolute right to claim refund with interest."
+                            </p>
+</blockquote>
+<div class="flex items-center gap-4 mt-auto pt-2">
+<div class="flex items-center gap-1 bg-green-50 text-green-700 border border-green-200 px-2 py-1 rounded font-label-sm text-xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Favorable
+                            </div>
+<div class="font-data-mono text-sm flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">troubleshoot</span> 94% Match Accuracy
+                            </div>
+</div>
+</div>
+<div class="md:w-32 flex-shrink-0 flex md:flex-col justify-end md:justify-start items-center md:items-end gap-2 border-t md:border-t-0 md:border-l border-outline-variant/30 pt-3 md:pt-0 md:pl-4">
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary font-label-sm text-sm transition-colors p-2 border border-outline-variant rounded hover:bg-surface w-full justify-center">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span> PDF
+                        </button>
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary font-label-sm text-sm transition-colors p-2 w-full justify-center">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span> Save
+                        </button>
+</div>
+</article>
+<!-- Result Card 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md hover:border-primary/30 transition-colors group flex flex-col md:flex-row gap-stack-md">
+<div class="flex-grow flex flex-col gap-2">
+<div class="flex items-center gap-3 mb-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-label-sm bg-surface-container-highest text-on-surface-variant border border-outline-variant/30">
+                                2021 INSC 456
+                            </span>
+<span class="font-data-mono text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">gavel</span> 3-Judge Bench
+                            </span>
+</div>
+<h3 class="font-headline-md text-lg text-on-surface group-hover:text-primary transition-colors">Experion Developers Pvt. Ltd. v. Sushma Ashok Shiroor</h3>
+<blockquote class="border-l-2 border-secondary-fixed pl-4 my-2 py-1">
+<p class="font-quote-text text-quote-text text-on-surface-variant italic">
+                                "The Consumer Protection Act aims to protect consumers from deficient services. Delay in handing over possession constitutes deficiency in service."
+                            </p>
+</blockquote>
+<div class="flex items-center gap-4 mt-auto pt-2">
+<div class="flex items-center gap-1 bg-green-50 text-green-700 border border-green-200 px-2 py-1 rounded font-label-sm text-xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Favorable
+                            </div>
+<div class="font-data-mono text-sm flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">troubleshoot</span> 88% Match Accuracy
+                            </div>
+</div>
+</div>
+<div class="md:w-32 flex-shrink-0 flex md:flex-col justify-end md:justify-start items-center md:items-end gap-2 border-t md:border-t-0 md:border-l border-outline-variant/30 pt-3 md:pt-0 md:pl-4">
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary font-label-sm text-sm transition-colors p-2 border border-outline-variant rounded hover:bg-surface w-full justify-center">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span> PDF
+                        </button>
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary font-label-sm text-sm transition-colors p-2 w-full justify-center">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span> Save
+                        </button>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-gutter flex flex-col md:flex-row justify-between items-center gap-stack-md bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-auto">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-display-lg text-display-lg text-primary dark:text-primary-fixed leading-none text-[24px]">Legal Saathi</span>
+<p class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface text-sm">© 2024 Legal Saathi. All Rights Reserved. Judicial Intelligence Division.</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-x-stack-lg gap-y-2">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors outline-none focus:ring-2 focus:ring-secondary rounded" href="#">Statutory Terms</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors outline-none focus:ring-2 focus:ring-secondary rounded" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors outline-none focus:ring-2 focus:ring-secondary rounded" href="#">Institutional Contact</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors outline-none focus:ring-2 focus:ring-secondary rounded" href="#">Trust Center</a>
+</nav>
+</footer>
+</body></html>

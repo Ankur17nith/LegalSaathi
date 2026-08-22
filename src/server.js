@@ -223,7 +223,7 @@ app.post('/api/search/civilian', async (req, res) => {
         subject_matter: r.subject_matter || '',
         outcome_summary: r.outcome_summary,
         relevance_explanation: r.relevance_explanation || 'Relevant official precedent based on legal issue similarity.',
-        relevance_score: r.relevance_score || 0.85,
+        relevance_score: r.relevance_score !== undefined ? r.relevance_score : 0,
         match_tier: r.match_tier || 'Relevant Precedent',
         source_url: r.source_url,
         source_domain: r.source_domain || 'judgments.ecourts.gov.in',

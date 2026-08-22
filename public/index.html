@@ -70,11 +70,48 @@
       <section class="view-panel view-panel--active" id="view-landing">
         <div class="landing-header">
           <div class="official-gov-badge">
-            <span class="material-symbols-outlined" style="font-size:16px;color:var(--status-success)">verified</span>
-            100% Official Government Data (eCourts &amp; e-SCR Portals)
+            <span class="material-symbols-outlined" style="font-size:18px;color:var(--secondary-container)">verified</span>
+            <span>100% Official Government Data (eCourts &amp; e-SCR Portals)</span>
           </div>
-          <h1 class="display-lg landing-header__title">Legal Saathi</h1>
-          <p class="body-lg landing-header__subtitle">Public judicial records, structured and made accessible.</p>
+          <h1 class="landing-header__title" style="font-family:var(--font-display);font-weight:700">
+            Judicial Intelligence <br><span style="color:var(--accent-gold-dim)">for Every Indian Citizen.</span>
+          </h1>
+          <p class="landing-header__subtitle">
+            Search certified Supreme Court &amp; High Court precedents, forecast trial timelines, calculate court fee schedules, and track live dockets in 22 official Indian languages.
+          </p>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+            <button class="btn btn--primary" data-view="civilian" style="padding:12px 28px;font-size:14.5px;font-weight:700">
+              <span class="material-symbols-outlined" style="font-size:20px">search</span> RUN DEEP ANALYSIS WIZARD
+            </button>
+            <button class="btn btn--outline" data-view="corporate" style="padding:12px 24px;font-size:14.5px;font-weight:600">
+              <span class="material-symbols-outlined" style="font-size:20px">domain</span> BUSINESS LITIGATION INTELLIGENCE
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Feature Highlight Stats -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:16px;max-width:1080px;margin:0 auto 36px">
+          <div style="background:#fff;border:1px solid var(--border-subtle);border-radius:10px;padding:18px 20px;display:flex;align-items:center;gap:14px">
+            <span class="material-symbols-outlined" style="font-size:32px;color:var(--accent-gold)">gavel</span>
+            <div>
+              <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--primary)">100% Verified SCR Records</div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">Authoritative precedents directly from e-SCR &amp; Supreme Court</div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--border-subtle);border-radius:10px;padding:18px 20px;display:flex;align-items:center;gap:14px">
+            <span class="material-symbols-outlined" style="font-size:32px;color:var(--accent-gold)">translate</span>
+            <div>
+              <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--primary)">22 Official Indian Languages</div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">Instant translation of portal UI, summaries &amp; search queries</div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--border-subtle);border-radius:10px;padding:18px 20px;display:flex;align-items:center;gap:14px">
+            <span class="material-symbols-outlined" style="font-size:32px;color:var(--accent-gold)">radar</span>
+            <div>
+              <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--primary)">Live 16-Digit CNR Tracker</div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">Real-time eCourts filing status &amp; order updates</div>
+            </div>
+          </div>
         </div>
 
         <div class="role-cards">
@@ -159,10 +196,10 @@
           <div class="search-section__header" style="margin-bottom:20px">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
               <span class="badge" style="background:rgba(212,175,55,0.15);color:var(--primary);border:1px solid var(--accent-gold);font-weight:700">WIZARD MODE</span>
-              <span style="font-size:12px;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase">Gemini LLM Query Expansion + Empirical Rollup</span>
+              <span style="font-size:12px;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase">Multi-Parameter Query Expansion &amp; Empirical Diagnostic</span>
             </div>
-            <h1 class="headline-lg">Deep Case Analysis Wizard.</h1>
-            <p class="body-md text-muted">Input your structured legal grievance to run multi-reformulation precedent searches, compute empirical outcome probabilities, forecast judicial timelines, and estimate statutory costs.</p>
+            <h1 class="headline-lg" data-i18n="wizard_heading">Deep Case Analysis Wizard.</h1>
+            <p class="body-md text-muted" data-i18n="wizard_subheading">Input your structured legal grievance to run multi-reformulation precedent searches, compute empirical outcome probabilities, forecast judicial timelines, and estimate statutory costs.</p>
           </div>
 
           <!-- Structured Intake Form -->
@@ -170,7 +207,7 @@
             <!-- Row 1: Case Category + Jurisdiction + User Role -->
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:16px;margin-bottom:16px">
               <div>
-                <label class="label-sm" for="wizard-case-type" style="display:block;margin-bottom:6px;font-weight:700">1. CASE CATEGORY / DOMAIN</label>
+                <label class="label-sm" for="wizard-case-type" style="display:block;margin-bottom:6px;font-weight:700" data-i18n="label_case_category">1. CASE CATEGORY / DOMAIN</label>
                 <select class="form-select" id="wizard-case-type" style="width:100%;height:44px;background:#fff;border:1px solid var(--border-subtle);border-radius:6px;padding:0 12px;font-size:14px;color:var(--text-main)">
                   <option value="CONSUMER_REAL_ESTATE">🏠 Consumer Protection / Real Estate &amp; Builder Delay</option>
                   <option value="CONSUMER_INSURANCE">🛡️ Consumer Insurance / Mediclaim Repudiation</option>
@@ -191,7 +228,7 @@
               </div>
 
               <div>
-                <label class="label-sm" for="wizard-jurisdiction" style="display:block;margin-bottom:6px;font-weight:700">2. FORUM / JURISDICTION (OPTIONAL)</label>
+                <label class="label-sm" for="wizard-jurisdiction" style="display:block;margin-bottom:6px;font-weight:700" data-i18n="label_jurisdiction">2. FORUM / JURISDICTION (OPTIONAL)</label>
                 <select class="form-select" id="wizard-jurisdiction" style="width:100%;height:44px;background:#fff;border:1px solid var(--border-subtle);border-radius:6px;padding:0 12px;font-size:14px;color:var(--text-main)">
                   <option value="All India" selected>🇮🇳 All India Official Judgments Repository</option>
                   <option value="Supreme Court of India">🏛️ Supreme Court of India</option>
@@ -203,7 +240,7 @@
               </div>
 
               <div>
-                <label class="label-sm" style="display:block;margin-bottom:6px;font-weight:700">3. YOUR ROLE / PERSPECTIVE</label>
+                <label class="label-sm" style="display:block;margin-bottom:6px;font-weight:700" data-i18n="label_user_role">3. YOUR ROLE / PERSPECTIVE</label>
                 <div class="party-side-toggle" style="display:flex;background:#fff;border:1px solid var(--border-subtle);border-radius:6px;overflow:hidden;height:44px">
                   <button type="button" class="party-side-btn active" data-side="Petitioner" style="flex:1;border:none;background:var(--primary);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px">
                     <span>Petitioner / Plaintiff</span>
@@ -218,7 +255,7 @@
             <!-- Row 2: Detailed Narrative Textarea -->
             <div style="margin-bottom:12px">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                <label class="label-sm" for="situation-input" style="font-weight:700">4. DETAILED CASE NARRATIVE &amp; FACTS</label>
+                <label class="label-sm" for="situation-input" style="font-weight:700" data-i18n="label_case_narrative">4. DETAILED CASE NARRATIVE &amp; FACTS</label>
                 <span style="font-size:11.5px;color:var(--text-muted)">Be detailed: mention agreements, notices, timelines &amp; relief sought</span>
               </div>
               <textarea
@@ -232,7 +269,7 @@
 
             <!-- Quick Presets -->
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px;align-items:center">
-              <span style="font-size:12px;font-weight:600;color:var(--text-muted)">Scenario Presets:</span>
+              <span style="font-size:12px;font-weight:600;color:var(--text-muted)" data-i18n="quick_queries">Scenario Presets:</span>
               <button type="button" class="btn btn--outline query-chip" style="padding:3px 10px;font-size:12px;border-radius:12px" data-category="CONSUMER_REAL_ESTATE" data-side="Petitioner" data-query="Builder delayed flat possession by 3 years demanding escalation costs, homebuyer seeking complete refund with statutory interest under RERA and CPA">🏠 Builder delay (3 yrs)</button>
               <button type="button" class="btn btn--outline query-chip" style="padding:3px 10px;font-size:12px;border-radius:12px" data-category="TENANCY_PROPERTY" data-side="Petitioner" data-query="Landlord refusing to refund ₹65,000 security deposit after tenant vacated premises with 1 month advance notice">🔑 Security deposit withheld</button>
               <button type="button" class="btn btn--outline query-chip" style="padding:3px 10px;font-size:12px;border-radius:12px" data-category="MEDICAL_MALPRACTICE" data-side="Respondent" data-query="Doctor defending against medical malpractice allegation following standard clinical protocol during emergency surgical procedure">🩺 Doctor defense (Bolam rule)</button>
@@ -244,11 +281,11 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:12px;border-top:1px solid var(--border-subtle)">
               <div style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:6px">
                 <span class="material-symbols-outlined" style="font-size:16px;color:var(--accent-gold)">auto_awesome</span>
-                <span>Includes Gemini 3.6 Flash query expansion + full-corpus rollup calculation</span>
+                <span>Includes multi-reformulation precedent search + statistical rollup calculation</span>
               </div>
               <button type="submit" class="btn btn--primary" id="civilian-search-btn" style="padding:10px 24px;font-weight:700;letter-spacing:0.04em">
                 <span class="material-symbols-outlined" style="font-size:20px">query_stats</span>
-                RUN DEEP CASE ANALYSIS
+                <span data-i18n="btn_run_analysis">RUN DEEP CASE ANALYSIS</span>
               </button>
             </div>
           </form>
@@ -267,7 +304,7 @@
             <span class="spinner"></span>
             <div style="text-align:left">
               <div style="font-weight:700;font-size:15px;color:var(--primary)">Running Deep Case Diagnostic Pipeline...</div>
-              <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px">Expanding reformulations via Gemini &bull; Scraping official eCourts &amp; Kanoon &bull; Computing statistical rollup (N)...</div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px">Analyzing case narrative &bull; Searching official court repositories &bull; Computing statistical rollup...</div>
             </div>
           </div>
 
@@ -614,10 +651,10 @@
             <div>
               <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
                 <span class="badge" style="background:rgba(212,175,55,0.15);color:var(--primary);border:1px solid var(--accent-gold);font-weight:700">LIVE TRACKER</span>
-                <span style="font-size:12px;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase">eCourts Case Status + Gemini Change Explainer</span>
+                <span style="font-size:12px;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase">eCourts Case Status &amp; Automated Explanations</span>
               </div>
               <h1 class="headline-lg">Your Live Case Docket.</h1>
-              <p class="body-md text-muted">Rapid retrieval of official filing status, automated hearing changes, Gemini plain-language order summaries, and proactive hearing prep checklists.</p>
+              <p class="body-md text-muted">Rapid retrieval of official filing status, automated hearing changes, plain-language order summaries, and proactive hearing prep checklists.</p>
             </div>
             <div style="display:flex;gap:8px">
               <button class="btn btn--outline" id="btn-poll-tracked-cases" style="padding:8px 16px;font-weight:600">
@@ -690,7 +727,7 @@
           </div>
         </div>
 
-        <!-- Section 3: Gemini Plain-Language Change Notifications -->
+        <!-- Section 3: Plain-Language Case Order Notifications -->
         <div style="background:#fff;border:1px solid var(--border-subtle);border-radius:8px;padding:24px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--border-subtle);padding-bottom:10px">
             <div style="display:flex;align-items:center;gap:8px">
@@ -700,7 +737,7 @@
               </h3>
             </div>
             <span class="badge" style="background:rgba(212,175,55,0.12);color:var(--primary);border:1px solid var(--accent-gold);font-weight:700;font-size:11.5px">
-              Powered by Gemini Explainer
+              Automated Case Order Insights
             </span>
           </div>
 

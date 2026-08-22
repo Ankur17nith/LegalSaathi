@@ -279,7 +279,7 @@ function computeDenseVectorSim(queryTokens, doc) {
  * Merges lexical BM25, RapidFuzz match, Semantic overlap, and WebCmd aliases
  * via Reciprocal Rank Fusion & Cross-Encoder scoring.
  */
-function rankCorpus(rawQuery, corpus, resolvedAlias = null) {
+function rankCorpus(rawQuery, corpus, resolvedAlias = null, targetDomain = null) {
   if (!rawQuery || rawQuery.trim().length === 0 || !corpus || corpus.length === 0) {
     return [];
   }
@@ -293,7 +293,8 @@ function rankCorpus(rawQuery, corpus, resolvedAlias = null) {
 
   const scoredCandidates = corpus.map((doc, idx) => {
     const rawBM25 = bm25Scores[idx];
-    const bm25Norm = maxBM25 > 0 ? (rawBM25 / maxBM25) : 0;
+    // Bound BM25 normalization so weak max scores don't artificially inflate to 1.0
+    const bm25Norm = maxBM25 > 0 ? (rawBM25 / Math.max(maxBM25, 2.5)) : 0;
 
     // Calculate exact distinct query token overlap
     const docTokensSet = new Set(bm25Engine.docTokens[idx]);
@@ -301,6 +302,9 @@ function rankCorpus(rawQuery, corpus, resolvedAlias = null) {
     for (const qt of queryExp.tokens) {
       if (docTokensSet.has(qt)) matchedDistinctQueryTerms++;
     }
+
+    const validQTermsCount = queryExp.tokens.filter(t => !STOP_WORDS.has(t)).length;
+    const termCoverageRatio = validQTermsCount > 0 ? matchedDistinctQueryTerms / validQTermsCount : 0;
 
     // 1. RapidFuzz check against Title, Commonly Known As, Parties, Citation
     const rawFuzz = Math.max(
@@ -321,7 +325,7 @@ function rankCorpus(rawQuery, corpus, resolvedAlias = null) {
     const denseSim = computeDenseVectorSim(queryExp.tokens, doc);
 
     // Candidate Gate: Must have meaningful evidence (>= 2 distinct query terms, strong name match, or high BM25)
-    const isSingleWeakMatch = matchedDistinctQueryTerms <= 1 && queryExp.tokens.length >= 3 && titleFuzz === 0;
+    const isSingleWeakMatch = matchedDistinctQueryTerms <= 1 && validQTermsCount >= 3 && titleFuzz === 0;
     if (isSingleWeakMatch || (rawBM25 === 0 && titleFuzz === 0 && denseSim < 0.20 && !resolvedAlias)) {
       return {
         ...doc,
@@ -336,8 +340,34 @@ function rankCorpus(rawQuery, corpus, resolvedAlias = null) {
       aliasBonus = 0.50;
     }
 
-    // 4. Cross-Encoder Multi-Feature Formula
-    let compositeScore = (bm25Norm * 0.40) + (titleFuzz * 0.35) + (denseSim * 0.25) + aliasBonus;
+    // 4. Domain & Category Compatibility Signal
+    let domainMultiplier = 1.0;
+    if (targetDomain && doc.domain) {
+      const tDom = targetDomain.toUpperCase();
+      const dDom = doc.domain.toUpperCase();
+
+      if (tDom === dDom) {
+        domainMultiplier = 1.15; // Domain match bonus
+      } else if (
+        (tDom.includes('CRIMINAL') && dDom.includes('CRIMINAL')) ||
+        (tDom.includes('CONSUMER') && dDom.includes('CONSUMER')) ||
+        (tDom.includes('PROPERTY') && dDom.includes('PROPERTY')) ||
+        (tDom.includes('CONSTITUTIONAL') && dDom.includes('CONSTITUTIONAL'))
+      ) {
+        domainMultiplier = 1.05;
+      } else {
+        // Severe mismatch penalty for completely different legal domains
+        domainMultiplier = 0.30;
+      }
+    }
+
+    // 5. Cross-Encoder Multi-Feature Formula
+    let compositeScore = ((bm25Norm * 0.40) + (titleFuzz * 0.35) + (denseSim * 0.25) + aliasBonus) * domainMultiplier;
+
+    // Term coverage penalty: if query has multiple terms but doc matched very few
+    if (validQTermsCount >= 3 && termCoverageRatio < 0.40 && titleFuzz === 0) {
+      compositeScore *= termCoverageRatio;
+    }
 
     // If query is an exact or near-exact name match (> 0.72), elevate to definitive tier
     if (titleFuzz >= 0.72) {

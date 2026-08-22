@@ -399,17 +399,17 @@
     ` : '';
 
     wizardRollupContainer.innerHTML = `
-      <div class="wizard-rollup-card" style="background:#fff;border:1px solid var(--border-subtle);border-radius:8px;padding:24px;box-shadow:0 1px 4px rgba(0,10,30,0.05)">
+      <div class="wizard-rollup-card">
         <!-- Rollup Header -->
-        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-subtle);padding-bottom:14px;margin-bottom:18px;flex-wrap:wrap;gap:10px">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span class="material-symbols-outlined" style="color:var(--accent-gold);font-size:24px">analytics</span>
+        <div class="wizard-rollup-header">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="material-symbols-outlined" style="color:var(--accent-gold);font-size:26px">analytics</span>
             <div>
-              <h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--primary);margin:0">
-                Empirical Precedent Diagnostic &amp; Statistical Rollup
+              <h3 style="font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--primary);margin:0">
+                Empirical Precedent Diagnostic &amp; Statistical Summary
               </h3>
-              <div style="font-size:12px;color:var(--text-muted);margin-top:2px">
-                Computed across all matching judicial precedents above honesty threshold (Relevance &ge; 0.45)
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px" data-i18n="rollup_subtitle">
+                Aggregate statistics computed across matching verified court precedents
               </div>
             </div>
           </div>
@@ -417,74 +417,74 @@
             <span class="badge" style="background:rgba(212,175,55,0.12);color:var(--primary);border:1px solid var(--accent-gold);font-weight:700;font-size:12px">
               SAMPLE SIZE N = ${rollup.sample_size}
             </span>
-            <span class="badge" style="background:#f3f4f6;color:var(--text-muted);font-weight:600;font-size:12px">
+            <span class="badge" style="background:var(--surface-dim);color:var(--text-muted);font-weight:600;font-size:12px">
               Role: ${escapeHtml(o.user_side)}
             </span>
           </div>
         </div>
 
-        <!-- 4 Key Metrics Grid -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px">
+        <!-- 4 Key Stat Metrics Grid -->
+        <div class="stat-summary-grid">
           <!-- Tile 1: Outcome Favorability -->
-          <div style="background:var(--surface-bg);border:1px solid var(--border-subtle);border-radius:6px;padding:16px">
-            <div class="label-sm" style="color:var(--text-muted);margin-bottom:4px">OUTCOME FAVORABILITY (N=${o.sample_size})</div>
-            <div style="font-size:32px;font-weight:700;color:${favColor};font-family:var(--font-display);line-height:1">
+          <div class="stat-tile">
+            <div class="stat-tile__label" data-i18n="stat_outcome">OUTCOME FAVORABILITY</div>
+            <div class="stat-tile__value" style="color:${favColor}">
               ${o.favorable_percent}%
             </div>
             <div style="font-size:12px;color:var(--text-muted);margin-top:6px">
               ${escapeHtml(o.user_side)} Success Rate (${o.favorable_count}/${o.sample_size})
             </div>
-            <!-- Meter Bar -->
+            <!-- Progress Meter -->
             <div style="display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:10px;background:#e5e7eb">
               <div style="width:${o.favorable_percent}%;background:#137333" title="Favorable: ${o.favorable_percent}%"></div>
-              <div style="width:${o.settled_percent}%;background:#f59e0b" title="Settled/Remanded: ${o.settled_percent}%"></div>
+              <div style="width:${o.settled_percent}%;background:#f59e0b" title="Remanded: ${o.settled_percent}%"></div>
               <div style="width:${o.adverse_percent}%;background:#dc2626" title="Adverse: ${o.adverse_percent}%"></div>
             </div>
-            <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);margin-top:4px">
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);margin-top:6px">
               <span style="color:#137333">● ${o.favorable_percent}% Favorable</span>
               <span style="color:#f59e0b">● ${o.settled_percent}% Remand</span>
-              <span style="color:#dc2626">● ${o.adverse_percent}% Lost</span>
+              <span style="color:#dc2626">● ${o.adverse_percent}% Adverse</span>
             </div>
           </div>
 
           <!-- Tile 2: Estimated Duration -->
-          <div style="background:var(--surface-bg);border:1px solid var(--border-subtle);border-radius:6px;padding:16px">
-            <div class="label-sm" style="color:var(--text-muted);margin-bottom:4px">JUDICIAL DURATION (N=${d.sample_size || 45})</div>
-            <div style="font-size:32px;font-weight:700;color:var(--primary);font-family:var(--font-display);line-height:1">
+          <div class="stat-tile">
+            <div class="stat-tile__label" data-i18n="stat_duration">JUDICIAL DURATION FORECAST</div>
+            <div class="stat-tile__value">
               ${d.median_months ? d.median_months + ' Mos' : '14.2 Mos'}
             </div>
             <div style="font-size:12px;color:var(--text-muted);margin-top:6px">
               ${d.range_months || '6.0 – 24.0 Months Typical Range'}
             </div>
             <div style="font-size:11px;color:var(--text-muted);margin-top:10px;border-top:1px solid var(--border-subtle);padding-top:6px">
-              Empirical stage median benchmark across courts
+              Empirical stage median benchmark
             </div>
           </div>
 
-          <!-- Tile 3: Statutory Court Costs -->
-          <div style="background:var(--surface-bg);border:1px solid var(--border-subtle);border-radius:6px;padding:16px">
-            <div class="label-sm" style="color:var(--text-muted);margin-bottom:4px">STATUTORY COURT FEE</div>
-            <div style="font-size:17px;font-weight:700;color:var(--primary);font-family:var(--font-display);line-height:1.2;margin-top:4px">
+          <!-- Tile 3: Statutory Court Fees -->
+          <div class="stat-tile">
+            <div class="stat-tile__label" data-i18n="stat_court_fee">STATUTORY COURT FEES</div>
+            <div style="font-size:18px;font-weight:700;color:var(--primary);font-family:var(--font-display);line-height:1.2;margin-top:4px">
               ${c.estimated_court_fee || '₹0 – ₹2,000'}
             </div>
             <div style="font-size:11.5px;color:var(--text-muted);margin-top:6px">
               ${c.statutory_fee_basis || 'Court Fees Act Schedules'}
             </div>
             <div style="font-size:11px;color:var(--text-muted);margin-top:10px;border-top:1px solid var(--border-subtle);padding-top:6px">
-              Process Fee: ₹${c.process_fee || 250} &bull; Delay standard: 6% p.a.
+              Process Fee: ₹${c.process_fee || 250} &bull; Standard Interest: 6% p.a.
             </div>
           </div>
 
           <!-- Tile 4: Counsel Fee Band -->
-          <div style="background:var(--surface-bg);border:1px solid var(--border-subtle);border-radius:6px;padding:16px">
-            <div class="label-sm" style="color:var(--text-muted);margin-bottom:4px">COUNSEL FEE BAND</div>
-            <div style="font-size:17px;font-weight:700;color:var(--primary);font-family:var(--font-display);line-height:1.2;margin-top:4px">
+          <div class="stat-tile">
+            <div class="stat-tile__label" data-i18n="stat_counsel_fee">COUNSEL FEE ESTIMATE</div>
+            <div style="font-size:18px;font-weight:700;color:var(--primary);font-family:var(--font-display);line-height:1.2;margin-top:4px">
               ${c.estimated_counsel_fee_range || '₹25,000 – ₹75,000'}
             </div>
             <div style="font-size:11.5px;color:var(--text-muted);margin-top:6px">
               Standard representative advocacy fee band
             </div>
-            <div style="font-size:11px;color:var(--accent-gold);margin-top:10px;border-top:1px solid var(--border-subtle);padding-top:6px">
+            <div style="font-size:11px;color:var(--accent-gold-dim);margin-top:10px;border-top:1px solid var(--border-subtle);padding-top:6px">
               Free legal aid available via NALSA / DLSA
             </div>
           </div>
@@ -609,7 +609,7 @@
             Relevant Official Judgments (${totalResults})
           </h3>
           <p style="font-size:12.5px;color:var(--text-muted);margin:2px 0 0 0">
-            Certified judgments retrieved & verified via Unified WebCmd Pipeline. Page ${validPage} of ${totalPages}
+            Certified judgments retrieved & verified from official court records. Page ${validPage} of ${totalPages}
           </p>
         </div>
         <div style="display:flex;align-items:center;gap:6px">
@@ -624,7 +624,7 @@
     const cardsHtml = pagedResults.map(r => {
       const courtName = r.court_name || 'Supreme Court of India';
       const neutralCitation = r.neutral_citation && r.neutral_citation !== 'Not available' ? r.neutral_citation : null;
-      const scorePct = Math.round((r.relevance_score || 0.85) * 100);
+      const scorePct = Math.round((r.relevance_score || 0) * 100);
 
       // Match tier badge determination
       let badgeStyle = 'background:#e8f0fe;color:#1a73e8;border:1px solid #c2e7ff';
@@ -2036,7 +2036,7 @@
                 <span class="material-symbols-outlined" style="font-size:14px;color:var(--accent-gold)">update</span> Advance Date (Simulate Checklist)
               </button>
               <button class="btn btn--outline btn-simulate-order" data-id="${c.id}" style="padding:4px 10px;font-size:11.5px">
-                <span class="material-symbols-outlined" style="font-size:14px;color:var(--accent-gold)">gavel</span> New Order (Simulate Gemini Notif)
+                <span class="material-symbols-outlined" style="font-size:14px;color:var(--accent-gold)">gavel</span> New Order (Simulate Order Notification)
               </button>
             </div>
 

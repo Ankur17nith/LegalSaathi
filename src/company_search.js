@@ -298,7 +298,7 @@ async function searchWebCmdLiveCompany(companyName, canonicalQuery) {
   // Live web scrape from Indian Kanoon for this company (with 6s timeout)
   try {
     const scrapedCases = await Promise.race([
-      searchByParty(cleanQuery, { maxResults: 6 }),
+      searchByParty(canonicalQuery || companyName, { maxResults: 6 }),
       new Promise(resolve => setTimeout(() => resolve([]), 6000))
     ]);
 

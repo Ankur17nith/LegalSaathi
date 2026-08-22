@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Case Docket Tracker - Legal Saathi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Source+Serif+4:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#515f78",
+                      "surface": "#f8f9ff",
+                      "surface-container-high": "#dce9ff",
+                      "secondary-fixed": "#ffe088",
+                      "outline-variant": "#c5c6cd",
+                      "surface-dim": "#ccdbf3",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-container-low": "#eff4ff",
+                      "inverse-surface": "#233144",
+                      "on-tertiary-fixed": "#191c1d",
+                      "on-secondary-container": "#745c00",
+                      "primary-container": "#0d1c32",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#574500",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "background": "#f8f9ff",
+                      "primary": "#000000",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#b9c7e4",
+                      "outline": "#75777e",
+                      "on-primary-fixed-variant": "#39475f",
+                      "on-tertiary-fixed-variant": "#454748",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "primary-fixed": "#d6e3ff",
+                      "tertiary": "#000000",
+                      "on-background": "#0d1c2e",
+                      "on-secondary": "#ffffff",
+                      "surface-container-highest": "#d5e3fc",
+                      "on-surface-variant": "#44474d",
+                      "tertiary-container": "#191c1d",
+                      "on-primary-container": "#76849f",
+                      "surface-variant": "#d5e3fc",
+                      "on-secondary-fixed": "#241a00",
+                      "on-tertiary-container": "#828485",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#c5c7c8",
+                      "tertiary-fixed": "#e1e3e4",
+                      "on-primary-fixed": "#0d1c32",
+                      "surface-bright": "#f8f9ff",
+                      "secondary": "#735c00",
+                      "secondary-fixed-dim": "#e9c349",
+                      "inverse-primary": "#b9c7e4",
+                      "on-surface": "#0d1c2e",
+                      "surface-container": "#e6eeff",
+                      "secondary-container": "#fed65b"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "stack-md": "12px",
+                      "stack-lg": "24px",
+                      "gutter": "24px",
+                      "margin-mobile": "20px",
+                      "container-max": "1280px",
+                      "margin-desktop": "64px",
+                      "section-gap": "80px",
+                      "stack-sm": "4px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Playfair Display"],
+                      "quote-text": ["\"Source Serif 4\""],
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Playfair Display"],
+                      "data-mono": ["Inter"],
+                      "headline-lg": ["Playfair Display"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-md": ["Playfair Display"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "quote-text": ["17px", {"lineHeight": "26px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col pt-16">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container flat no shadows">
+<div class="flex items-center gap-4">
+<img alt="Legal Saathi Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6uGtaevk1BuTARoKGv5VT9kuDSFtGldYIzHfcgO1mYftuulNldc3OW-dntnHuvVJRNV0oVm51xTwi0jxadTpsqWzGNDpHPSSYK2bZ9uH_EeOJ8OSaQXSSE_PaFn7ZhKWhHsTZ5xOKUBF3itnJV4MRuZTw44puQ8p2tkrf0gfNY6cbwK28n5d0rIBF8nvvu5gI7sm99M2gJgRjnsTh9yLCpAeko8FVt26gYPnxSxsId9hRSrReiTRA_g"/>
+<span class="text-headline-md font-headline-md font-bold text-on-primary dark:text-inverse-primary">Legal Saathi</span>
+</div>
+<nav class="hidden md:flex gap-6 items-center h-full">
+<a class="h-full flex items-center text-on-primary/70 dark:text-on-primary-container/70 hover:text-secondary-fixed transition-colors duration-200 font-label-sm text-label-sm" href="#">Citizen</a>
+<a class="h-full flex items-center text-on-primary/70 dark:text-on-primary-container/70 hover:text-secondary-fixed transition-colors duration-200 font-label-sm text-label-sm" href="#">Business</a>
+<a class="h-full flex items-center text-on-primary dark:text-inverse-primary border-b-2 border-secondary-fixed pb-1 font-label-sm text-label-sm" href="#">Tools</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="hidden md:inline-block font-label-sm text-label-sm cursor-pointer hover:text-secondary-fixed transition-colors duration-200">Language</span>
+<button class="hover:text-secondary-fixed transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+<button class="hover:text-secondary-fixed transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-grow container mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop py-section-gap grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Header & Search -->
+<div class="col-span-1 md:col-span-12 mb-stack-lg">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-stack-md">Live Case Docket Tracker</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-stack-lg">Monitor real-time updates, upcoming hearings, and required actions for your registered cases.</p>
+<div class="bg-surface-container-lowest border border-outline-variant p-base rounded flex items-center shadow-sm max-w-2xl focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-outline ml-base mr-stack-md" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-on-surface placeholder:text-outline p-0" placeholder="Enter 16-digit CNR Number or Case ID" type="text"/>
+<button class="bg-primary text-on-primary px-stack-lg py-stack-sm rounded font-label-sm text-label-sm ml-stack-md hover:bg-surface-tint transition-colors">TRACK</button>
+</div>
+</div>
+<!-- Left Column: Case Details & Preparation -->
+<div class="col-span-1 md:col-span-8 flex flex-col gap-stack-lg">
+<!-- Docket Monitor Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded p-stack-lg">
+<div class="flex justify-between items-start mb-stack-md">
+<div>
+<div class="flex items-center gap-stack-md mb-stack-sm">
+<span class="font-data-mono text-data-mono text-primary bg-primary-fixed px-base py-1 rounded">CNR: MHBO01-002456-2023</span>
+<span class="bg-secondary-container text-on-secondary-container px-base py-1 rounded font-label-sm text-label-sm">Active</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">State of Maharashtra vs. Tech Solutions Pvt Ltd</h2>
+</div>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">Next Hearing In</div>
+<div class="font-display-lg text-display-lg text-error">4 Days</div>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-stack-md mt-stack-lg border-t border-outline-variant pt-stack-md">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Court</div>
+<div class="font-body-md text-body-md">Bombay High Court</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Current Stage</div>
+<div class="font-body-md text-body-md font-medium">Evidence/Cross-Examination</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Last Order Date</div>
+<div class="font-body-md text-body-md">12 Oct 2023</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Next Hearing Date</div>
+<div class="font-body-md text-body-md font-medium">28 Oct 2023</div>
+</div>
+</div>
+</section>
+<!-- Prep Checklist -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded p-stack-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-md border-l-4 border-secondary pl-stack-sm">Preparation for Next Hearing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">The following actions are required before 28 Oct 2023 to ensure compliance with the court's latest directive.</p>
+<div class="flex flex-col gap-stack-md">
+<label class="flex items-start gap-stack-md p-stack-md border border-outline-variant rounded hover:bg-surface-container transition-colors cursor-pointer">
+<input class="mt-1 text-primary focus:ring-primary rounded border-outline" type="checkbox"/>
+<div>
+<div class="font-body-md text-body-md font-medium">Submit Vakalatnama</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Required for new counsel representation. Must be signed by the primary respondent.</div>
+</div>
+</label>
+<label class="flex items-start gap-stack-md p-stack-md border border-outline-variant rounded hover:bg-surface-container transition-colors cursor-pointer">
+<input class="mt-1 text-primary focus:ring-primary rounded border-outline" type="checkbox"/>
+<div>
+<div class="font-body-md text-body-md font-medium">Affidavit Filing (Witness Statement)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Prepare and notarize the witness statement as per Order 18 Rule 4 CPC.</div>
+</div>
+</label>
+<label class="flex items-start gap-stack-md p-stack-md border border-outline-variant rounded hover:bg-surface-container transition-colors cursor-pointer opacity-50">
+<input checked="" class="mt-1 text-primary focus:ring-primary rounded border-outline" disabled="" type="checkbox"/>
+<div>
+<div class="font-body-md text-body-md font-medium line-through">Pay Registry Fees</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Completed on 15 Oct 2023. Receipt #88392.</div>
+</div>
+</label>
+</div>
+</section>
+</div>
+<!-- Right Column: Timeline -->
+<div class="col-span-1 md:col-span-4">
+<section class="bg-surface-container-lowest border border-outline-variant rounded p-stack-lg h-full">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-lg">Docket Timeline</h3>
+<div class="relative pl-6 border-l border-outline-variant pb-stack-lg">
+<!-- Event 1 (Future) -->
+<div class="mb-stack-lg relative">
+<div class="absolute -left-[31px] bg-surface-container-lowest rounded-full p-1 border-2 border-secondary">
+<span class="material-symbols-outlined text-secondary text-[16px] block" data-icon="event">event</span>
+</div>
+<div class="font-label-sm text-label-sm text-secondary font-bold mb-1">28 Oct 2023 (Upcoming)</div>
+<div class="font-body-md text-body-md font-medium">Hearing: Cross-Examination</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-1">Scheduled for 11:30 AM before Hon'ble Justice Sharma.</div>
+</div>
+<!-- Event 2 (Past) -->
+<div class="mb-stack-lg relative">
+<div class="absolute -left-[27px] bg-surface-container-lowest rounded-full p-1 border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[12px] block" data-icon="gavel">gavel</span>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">12 Oct 2023</div>
+<div class="font-body-md text-body-md font-medium">Order Issued</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-1">Court directed the respondent to file evidence by way of affidavit within two weeks.</div>
+<a class="inline-flex items-center gap-1 text-primary hover:text-secondary-fixed font-label-sm text-label-sm mt-2" href="#">
+<span class="material-symbols-outlined text-[16px]" data-icon="download">download</span> View Order PDF
+                        </a>
+</div>
+<!-- Event 3 (Past) -->
+<div class="mb-stack-lg relative">
+<div class="absolute -left-[27px] bg-surface-container-lowest rounded-full p-1 border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[12px] block" data-icon="description">description</span>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">25 Sep 2023</div>
+<div class="font-body-md text-body-md font-medium">Reply Filed</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-1">Respondent filed reply to the main petition along with supporting documents.</div>
+</div>
+<!-- Event 4 (Past) -->
+<div class="relative">
+<div class="absolute -left-[27px] bg-surface-container-lowest rounded-full p-1 border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[12px] block" data-icon="flag">flag</span>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">10 Aug 2023</div>
+<div class="font-body-md text-body-md font-medium">Case Instituted</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-1">Initial filing registered and summons issued.</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-gutter flex flex-col md:flex-row justify-between items-center gap-stack-md bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline text-on-surface dark:text-inverse-on-surface flat no shadows mt-auto">
+<div class="font-display-lg text-display-lg text-primary dark:text-primary-fixed">Legal Saathi</div>
+<nav class="flex flex-wrap gap-stack-lg justify-center font-body-md text-body-md">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" href="#">Statutory Terms</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" href="#">Institutional Contact</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" href="#">Trust Center</a>
+</nav>
+<div class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant">© 2024 Legal Saathi. All Rights Reserved. Judicial Intelligence Division.</div>
+</footer>
+</body></html>
